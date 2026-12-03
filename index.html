@@ -298,6 +298,23 @@
 const KEY = 'd-sleep-fuel-v131';
 const REPO_CFG_KEY = 'd-sleep-fuel-repo-cfg';
 const DATA_FILENAME = 'd-sleep-fuel.json';
+const FASTING_CFG_KEY = 'd-sleep-fuel-fast-goal';
+const FASTING_STAGES = [
+  { id: 'digest', minH: 0, maxH: 4, label: '消化吸收', range: '0–4h', color: '#94a3b8', desc: '餐后血糖与胰岛素上升，身体正在吸收刚吃下的碳水与蛋白。' },
+  { id: 'drop', minH: 4, maxH: 12, label: '血糖回落', range: '4–12h', color: '#38bdf8', desc: '消化基本结束，胰岛素逐步回落，开始动用储存的肝糖原。' },
+  { id: 'burn', minH: 12, maxH: 16, label: '糖原消耗', range: '12–16h', color: '#a78bfa', desc: '肝糖原持续消耗，脂肪供能比例上升，是 14:10 / 16:8 的核心区间。' },
+  { id: 'clean', minH: 16, maxH: 999, label: '估算清理窗', range: '16h+', color: '#22c55e', desc: '估算代谢清理活跃区间（基于一般代谢规律估算，非医学自噬实测；偏瘦人群不建议硬扛过久）。' }
+];
+function loadFastGoal() {
+  try {
+    const v = Number(localStorage.getItem(FASTING_CFG_KEY));
+    if (v === 14 || v === 16 || v === 18) return v;
+  } catch {}
+  return 16;
+}
+function saveFastGoal(h) {
+  try { localStorage.setItem(FASTING_CFG_KEY, String(h)); } catch {}
+}
 const TZ = 'Asia/Shanghai';
 const TARGETS = { kcal: 2500, protein: 120, carbs: 200, fat: 75 };
 const SEED = {
@@ -793,6 +810,31 @@ function dayTotals(data, date) {
 function daySleepMins(data, date) {
   return (data.sleep || []).filter(s => s.date === date && !isOpenSleep(s)).reduce((acc, s) => acc + durationMin(s.start, s.end), 0);
 }
+function mealTimestampMs(f) {
+  if (!f || !f.date) return null;
+  const m = String(f.time || '').match(/(\d{1,2}):(\d{2})/);
+  if (!m) return null;
+  const hh = String(Number(m[1])).padStart(2, '0');
+  const mm = m[2];
+  return Date.parse(f.date + 'T' + hh + ':' + mm + ':00+08:00');
+}
+function computeFasting(data) {
+  const eaten = (data.food || [])
+    .filter(f => f.status !== 'pending')
+    .map(f => ({ f, ts: mealTimestampMs(f) }))
+    .filter(x => x.ts != null && Number.isFinite(x.ts))
+    .sort((a, b) => a.ts - b.ts);
+  if (!eaten.length) return null;
+  const last = eaten[eaten.length - 1];
+  const nowMs = Date.now();
+  const fastMins = Math.max(0, Math.round((nowMs - last.ts) / 60000));
+  const fastHours = fastMins / 60;
+  const stage = FASTING_STAGES.find(s => fastHours >= s.minH && fastHours < s.maxH) || FASTING_STAGES[FASTING_STAGES.length - 1];
+  const today = todayStr();
+  const todayEaten = eaten.filter(x => x.f.date === today);
+  const firstToday = todayEaten.length ? todayEaten[0] : null;
+  return { last, fastMins, fastHours, stage, firstToday };
+}
 
 // ============================================================
 // STATE & GITHUB GIST TWO-WAY SYNC
@@ -806,6 +848,8 @@ const state = {
   tab: 'today',
   viewDate: todayStr(),
   fuelMode: 'eaten',
+  fastGoal: loadFastGoal(),
+  selectedFastStage: null,
   showRecoveryInfo: false,
   showSim: false,
   sim: { p: 35, c: 55, f: 16, name: '试算加餐' },
@@ -1258,6 +1302,90 @@ function renderTodayTab() {
         (!isToday ? '<button type="button" class="text-sky-400 font-semibold" data-jump-date="' + esc(today) + '">回今天 ›</button>' : '<span>当前看今天</span>') +
       '</div>' +
     '</section>' +
+
+    // FASTING WINDOW (Auto from last eaten meal, interactive stage explorer)
+    (function () {
+      const fs = computeFasting(state.data);
+      const goalH = state.fastGoal || 16;
+      const eatWinH = 24 - goalH;
+      if (!fs) {
+        return (
+          '<section class="card space-y-2">' +
+            '<div class="flex items-center justify-between">' +
+              '<h2 class="text-sm font-bold text-white">Fasting · 断食节奏</h2>' +
+              '<span class="pill bg-white/5 text-slate-400">' + goalH + ':' + eatWinH + '</span>' +
+            '</div>' +
+            '<div class="text-xs text-slate-400">记录任意一笔已吃餐次后，自动按最后一顿时间开始计时（无需手动点开始）。</div>' +
+          '</section>'
+        );
+      }
+      const pct = Math.min(100, Math.round((fs.fastHours / goalH) * 100));
+      const reached = fs.fastHours >= goalH;
+      const remainFastMins = Math.max(0, Math.round(goalH * 60 - fs.fastMins));
+      const activeStage = state.selectedFastStage
+        ? (FASTING_STAGES.find(s => s.id === state.selectedFastStage) || fs.stage)
+        : fs.stage;
+      let winLine = '';
+      if (fs.firstToday) {
+        const winEndMs = fs.firstToday.ts + eatWinH * 3600000;
+        const winLeftMins = Math.round((winEndMs - Date.now()) / 60000);
+        const protLeft = Math.max(0, Math.round(TARGETS.protein - todayTot.protein));
+        if (winLeftMins > 0) {
+          winLine = '今日首餐 ' + esc(fs.firstToday.f.time) + ' · 距 ' + goalH + ':' + eatWinH + ' 停口还剩 <strong class="text-sky-300">' + esc(fmtDur(winLeftMins)) + '</strong>' + (protLeft > 0 ? '（蛋白还差 ' + protLeft + 'g）' : '（蛋白已达标 ✓）');
+        } else {
+          winLine = '今日 ' + eatWinH + 'h 进食窗已结束 · 进入空腹阶段';
+        }
+      } else {
+        winLine = reached
+          ? '已达到 <strong class="text-emerald-300">' + goalH + 'h 目标</strong> · 开吃第一顿后自动开始 ' + eatWinH + 'h 进食窗'
+          : '距 ' + goalH + 'h 目标还差 <strong class="text-sky-300">' + esc(fmtDur(remainFastMins)) + '</strong> · 断食窗仅喝水/黑咖/清茶';
+      }
+      return (
+        '<section class="card space-y-2.5">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2">' +
+              '<h2 class="text-sm font-bold text-white">Fasting · 断食节奏</h2>' +
+              '<span class="pill" style="background:' + fs.stage.color + '22;color:' + fs.stage.color + ';border:1px solid ' + fs.stage.color + '44;">' + esc(fs.stage.label) + '</span>' +
+            '</div>' +
+            '<div class="inline-flex bg-black/30 p-0.5 rounded-lg border border-white/10 text-[10px]">' +
+              [14, 16, 18].map(h => '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (goalH === h ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-fast-goal="' + h + '">' + h + ':' + (24 - h) + '</button>').join('') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex items-baseline justify-between gap-2">' +
+            '<div class="tnum">' +
+              '<span class="text-2xl font-extrabold text-white">' + esc(fmtDur(fs.fastMins)) + '</span>' +
+              '<span class="text-[11px] text-slate-400 ml-1.5">已空腹 / ' + goalH + 'h</span>' +
+            '</div>' +
+            '<div class="text-[11px] text-slate-400 tnum text-right">上顿 ' + esc(fs.last.f.date.slice(5) + ' ' + fs.last.f.time) + '</div>' +
+          '</div>' +
+
+          '<div class="bar-track">' +
+            '<div class="bar-fill" style="width:' + pct + '%;background:' + fs.stage.color + ';"></div>' +
+          '</div>' +
+
+          '<div class="grid grid-cols-4 gap-1">' +
+            FASTING_STAGES.map(st => {
+              const isCur = st.id === fs.stage.id;
+              const isSel = st.id === activeStage.id;
+              return (
+                '<button type="button" class="rounded-lg px-1.5 py-1.5 text-center border transition cursor-pointer ' +
+                  (isSel ? 'bg-white/10 border-sky-400/50 text-white' : 'bg-white/[0.03] border-white/[0.06] text-slate-400') +
+                  '" data-fast-stage="' + esc(st.id) + '">' +
+                  '<div class="text-[10px] font-bold tnum" style="color:' + (isCur || isSel ? st.color : '') + '">' + esc(st.range) + '</div>' +
+                  '<div class="text-[10px] truncate mt-0.5">' + esc(st.label) + '</div>' +
+                '</button>'
+              );
+            }).join('') +
+          '</div>' +
+
+          '<div class="text-[11px] text-slate-300 bg-white/[0.03] border border-white/[0.06] rounded-xl px-2.5 py-2 leading-relaxed space-y-1">' +
+            '<div>' + winLine + '</div>' +
+            '<div class="text-slate-400"><strong style="color:' + activeStage.color + '">' + esc(activeStage.range + ' ' + activeStage.label) + '：</strong>' + esc(activeStage.desc) + '</div>' +
+          '</div>' +
+        '</section>'
+      );
+    })() +
 
     // DAILY FUEL
     '<section class="card space-y-3">' +
@@ -1846,6 +1974,20 @@ document.addEventListener('click', function (e) {
   if (shift) {
     const next = addDays(state.viewDate, Number(shift));
     if (next <= todayStr()) { state.viewDate = next; render(); }
+    return;
+  }
+  const fGoal = t.getAttribute('data-fast-goal');
+  if (fGoal) {
+    state.fastGoal = Number(fGoal);
+    saveFastGoal(state.fastGoal);
+    showToast('断食目标已切为 ' + state.fastGoal + ':' + (24 - state.fastGoal));
+    render();
+    return;
+  }
+  const fStage = t.getAttribute('data-fast-stage');
+  if (fStage) {
+    state.selectedFastStage = fStage;
+    render();
     return;
   }
   const fMode = t.getAttribute('data-fuel-mode');
