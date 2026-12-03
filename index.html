@@ -843,6 +843,7 @@ const state = {
   data: load(),
   repoCfg: loadRepoCfg(),
   remoteSha: '',
+  syncedIds: { sleep: new Set(), food: new Set(), activity: new Set(), weights: new Set() },
   syncState: 'idle', // 'idle' | 'syncing' | 'ok' | 'err'
   lastSyncAt: '',
   tab: 'today',
@@ -909,6 +910,7 @@ async function pullFromRepo(silent) {
       const changed = mergeRemoteData(state.data, remote);
       if (changed) saveLocal(state.data);
     }
+    markAllSynced();
     state.syncState = 'ok';
     state.lastSyncAt = nowTimeStr();
     if (!silent) showToast('已从 GitHub 私有仓库同步最新数据');
@@ -955,9 +957,10 @@ async function pushToRepo(silent, isRetry) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if (json && json.content && json.content.sha) state.remoteSha = json.content.sha;
+    markAllSynced();
     state.syncState = 'ok';
     state.lastSyncAt = nowTimeStr();
-    renderHeaderOnly();
+    render();
     if (!silent) showToast('已自动同步到 GitHub 私有仓库');
   } catch (err) {
     state.syncState = 'err';
@@ -966,6 +969,11 @@ async function pushToRepo(silent, isRetry) {
   }
 }
 
+function markAllSynced() {
+  for (const col of ['sleep', 'food', 'activity', 'weights']) {
+    state.syncedIds[col] = new Set((state.data[col] || []).map(x => x.id));
+  }
+}
 function persistAndSync() {
   saveLocal(state.data);
   if (state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token) {
@@ -973,18 +981,16 @@ function persistAndSync() {
   }
 }
 
+function isCloudConfigured() {
+  return !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
+}
 function getLocalOnlyChanges() {
   const res = { sleep: [], food: [], activity: [], weights: [] };
+  if (isCloudConfigured() && state.syncState === 'ok') return res;
   for (const col of ['sleep', 'food', 'activity', 'weights']) {
     for (const item of (state.data[col] || [])) {
-      if (!SEED_IDS[col].has(item.id)) {
+      if (!SEED_IDS[col].has(item.id) && !state.syncedIds[col].has(item.id)) {
         res[col].push(item);
-      } else if (col === 'food') {
-        const s = SEED.food.find(x => x.id === item.id);
-        if (s && s.status !== item.status) res[col].push(item);
-      } else if (col === 'sleep') {
-        const s = SEED.sleep.find(x => x.id === item.id);
-        if (s && s.end !== item.end) res[col].push(item);
       }
     }
   }
@@ -1164,7 +1170,7 @@ function renderTodayTab() {
   } else {
     mealListHtml = vf.meals.map(m => {
       const isPending = m.status === 'pending';
-      const isLocal = !SEED_IDS.food.has(m.id);
+      const isLocal = !SEED_IDS.food.has(m.id) && !state.syncedIds.food.has(m.id) && !isCloudConfigured();
       const noteOpen = !!state.expandedNotes[m.id];
       const confirmKey = 'food:' + m.id;
       const isConfirming = state.confirmDelete === confirmKey;
@@ -1188,7 +1194,7 @@ function renderTodayTab() {
             '<div class="flex items-center gap-1 shrink-0">' +
               (isPending ? '<button type="button" class="btn btn-primary py-1 px-2 text-[11px]" data-mark-eaten="' + esc(m.id) + '">Mark eaten</button>' : '') +
               '<button type="button" class="btn btn-ghost text-[11px]" data-toggle-note="' + esc(m.id) + '">' + (noteOpen ? '收起' : '笔记') + '</button>' +
-              (isLocal
+              ((isLocal || isCloudConfigured())
                 ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px]" data-del-col="food" data-del-id="' + esc(m.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
                 : '<span class="text-[10px] text-slate-600 px-1" title="SEED 记录由薄肌酱维护">SEED</span>') +
             '</div>' +
@@ -1624,7 +1630,7 @@ function renderSleepTab() {
       '<div class="space-y-1.5">' +
         visibleLog.map(s => {
           const open = isOpenSleep(s);
-          const isLocal = !SEED_IDS.sleep.has(s.id);
+          const isLocal = !SEED_IDS.sleep.has(s.id) && !state.syncedIds.sleep.has(s.id) && !isCloudConfigured();
           const confirmKey = 'sleep:' + s.id;
           const isConfirming = state.confirmDelete === confirmKey;
           const durLabel = open ? 'in progress' : fmtDur(durationMin(s.start, s.end));
@@ -1639,7 +1645,7 @@ function renderSleepTab() {
                 '</div>' +
                 (s.note ? '<div class="text-[11px] text-slate-400 mt-0.5 truncate">' + esc(s.note) + '</div>' : '') +
               '</div>' +
-              (isLocal
+              ((isLocal || isCloudConfigured())
                 ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="sleep" data-del-id="' + esc(s.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
                 : '<span class="text-[10px] text-slate-600 shrink-0">SEED</span>') +
             '</div>'
@@ -1749,7 +1755,7 @@ function renderTrainTab() {
       '<div class="space-y-1.5">' +
         (acts.length
           ? acts.map(a => {
-              const isLocal = !SEED_IDS.activity.has(a.id);
+              const isLocal = !SEED_IDS.activity.has(a.id) && !state.syncedIds.activity.has(a.id) && !isCloudConfigured();
               const confirmKey = 'activity:' + a.id;
               const isConfirming = state.confirmDelete === confirmKey;
               return (
@@ -1763,7 +1769,7 @@ function renderTrainTab() {
                     '</div>' +
                     '<div class="text-[11px] text-slate-400 mt-0.5 tnum">' + Math.round(num(a.minutes)) + ' min' + (a.distance ? ' · ' + num(a.distance) + ' km' : '') + ' · ~' + estimateBurn(a) + ' kcal</div>' +
                   '</div>' +
-                  (isLocal
+                  ((isLocal || isCloudConfigured())
                     ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="activity" data-del-id="' + esc(a.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
                     : '<span class="text-[10px] text-slate-600 shrink-0">SEED</span>') +
                 '</div>'
@@ -1885,21 +1891,23 @@ function renderBodyTab() {
       '</form>' +
     '</section>' +
 
-    // MANUAL COPY FALLBACK
-    '<section class="card space-y-2.5">' +
-      '<div class="flex items-center justify-between">' +
-        '<div class="text-xs font-bold text-white">备用：一键复制本地新增给薄肌酱</div>' +
-        '<button type="button" class="btn ' + (totalLocal > 0 ? 'btn-sky' : 'opacity-45 cursor-not-allowed') + ' py-1 px-2.5 text-[11px]" ' + (totalLocal > 0 ? 'data-action="copy-sync"' : 'disabled') + '>复制（' + totalLocal + ' 条）</button>' +
-      '</div>' +
-      (totalLocal > 0
-        ? '<div class="text-[11px] text-slate-400 bg-black/30 rounded-xl p-2.5 space-y-1 tnum">' +
-            local.food.map(f => '<div>🍽 ' + esc(f.date + ' ' + f.time + ' · ' + mealTitle(f) + ' (' + f.kcal + 'kcal / P' + f.protein + ')') + '</div>').join('') +
-            local.sleep.map(s => '<div>🌙 ' + esc(s.date + ' ' + s.start + '→' + (s.end || 'open')) + '</div>').join('') +
-            local.activity.map(a => '<div>🏃 ' + esc(a.date + ' ' + a.time + ' · ' + a.items) + '</div>').join('') +
-            local.weights.map(w => '<div>⚖️ ' + esc(w.date + ' · ' + w.kg + ' kg') + '</div>').join('') +
-          '</div>'
-        : '<div class="text-[11px] text-slate-500">当前所有记录均与 SEED 同步。</div>') +
-    '</section>'
+    // MANUAL COPY FALLBACK (Hidden automatically once GitHub Private Repo is connected)
+    (repoReady ? '' : (
+      '<section class="card space-y-2.5">' +
+        '<div class="flex items-center justify-between">' +
+          '<div class="text-xs font-bold text-white">备用：一键复制本地新增给薄肌酱</div>' +
+          '<button type="button" class="btn ' + (totalLocal > 0 ? 'btn-sky' : 'opacity-45 cursor-not-allowed') + ' py-1 px-2.5 text-[11px]" ' + (totalLocal > 0 ? 'data-action="copy-sync"' : 'disabled') + '>复制（' + totalLocal + ' 条）</button>' +
+        '</div>' +
+        (totalLocal > 0
+          ? '<div class="text-[11px] text-slate-400 bg-black/30 rounded-xl p-2.5 space-y-1 tnum">' +
+              local.food.map(f => '<div>🍽 ' + esc(f.date + ' ' + f.time + ' · ' + mealTitle(f) + ' (' + f.kcal + 'kcal / P' + f.protein + ')') + '</div>').join('') +
+              local.sleep.map(s => '<div>🌙 ' + esc(s.date + ' ' + s.start + '→' + (s.end || 'open')) + '</div>').join('') +
+              local.activity.map(a => '<div>🏃 ' + esc(a.date + ' ' + a.time + ' · ' + a.items) + '</div>').join('') +
+              local.weights.map(w => '<div>⚖️ ' + esc(w.date + ' · ' + w.kg + ' kg') + '</div>').join('') +
+            '</div>'
+          : '<div class="text-[11px] text-slate-500">当前所有记录均已同步。</div>') +
+      '</section>'
+    ))
   );
 }
 
