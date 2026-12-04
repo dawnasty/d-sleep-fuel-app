@@ -31,8 +31,7 @@
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
     html, body {
-      margin: 0;
-      padding: 0;
+      margin: 0; padding: 0;
       background: radial-gradient(circle at top center, #141b27 0%, #090b0f 55%);
       color: var(--text);
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Noto Sans CJK SC", sans-serif;
@@ -62,191 +61,76 @@
       padding: 11px 12px;
     }
     .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 4px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 3px 8px;
-      border-radius: 999px;
-      line-height: 1.2;
-      white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 11px; font-weight: 600; padding: 3px 8px;
+      border-radius: 999px; line-height: 1.2; white-space: nowrap;
     }
     .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border-radius: 11px;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 8px 12px;
-      cursor: pointer;
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text);
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border-radius: 11px; font-size: 12px; font-weight: 600; padding: 8px 12px;
+      cursor: pointer; transition: transform 0.12s ease, background 0.15s ease, opacity 0.15s ease;
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
     }
     .btn:active { transform: scale(0.97); }
     .btn-primary { background: #22c55e; color: #052010; border-color: #22c55e; }
     .btn-primary:hover { background: #34d36c; }
+    .btn-amber { background: rgba(245, 158, 11, 0.18); color: #fcd34d; border-color: rgba(245, 158, 11, 0.4); }
     .btn-sky { background: rgba(56, 189, 248, 0.16); color: #7dd3fc; border-color: rgba(56, 189, 248, 0.35); }
-    .btn-danger { background: rgba(239, 68, 68, 0.14); color: #fca5a5; border-color: rgba(239, 68, 68, 0.35); }
+    .btn-danger { background: rgba(239, 68, 68, 0.16); color: #fca5a5; border-color: rgba(239, 68, 68, 0.4); }
     .btn-ghost { background: transparent; border-color: transparent; color: var(--muted); padding: 6px 8px; }
-    .btn-ghost:hover { color: var(--text); background: rgba(255,255,255,0.05); }
     .field {
-      width: 100%;
-      background: #0d1117;
-      border: 1px solid rgba(255,255,255,0.12);
-      border-radius: 10px;
-      color: var(--text);
-      padding: 8px 10px;
-      font-size: 13px;
-      outline: none;
+      width: 100%; background: #0d1117; border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 10px; color: var(--text); padding: 8px 10px; font-size: 13px; outline: none;
     }
     .field:focus { border-color: #38bdf8; }
     .bar-track {
-      position: relative;
-      height: 8px;
-      border-radius: 999px;
-      background: rgba(255,255,255,0.08);
-      overflow: hidden;
+      position: relative; height: 8px; border-radius: 999px;
+      background: rgba(255,255,255,0.08); overflow: hidden;
     }
     .bar-fill {
-      position: absolute;
-      top: 0; left: 0; bottom: 0;
-      border-radius: 999px;
-      transition: width 0.25s ease;
+      position: absolute; top: 0; left: 0; bottom: 0;
+      border-radius: 999px; transition: width 0.25s ease;
     }
     .bar-ghost {
-      position: absolute;
-      top: 0; bottom: 0;
-      border-radius: 999px;
-      opacity: 0.45;
-      background-image: repeating-linear-gradient(
-        -45deg,
-        rgba(255,255,255,0.35),
-        rgba(255,255,255,0.35) 4px,
-        transparent 4px,
-        transparent 8px
-      );
+      position: absolute; top: 0; bottom: 0; border-radius: 999px; opacity: 0.45;
+      background-image: repeating-linear-gradient(-45deg, rgba(255,255,255,0.35), rgba(255,255,255,0.35) 4px, transparent 4px, transparent 8px);
       transition: left 0.15s ease, width 0.15s ease;
     }
     .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 440px;
+      position: fixed; bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 100%; max-width: 440px;
       background: rgba(13, 17, 23, 0.92);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
       border-top: 1px solid var(--border);
       padding: 8px 10px calc(10px + env(safe-area-inset-bottom));
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      z-index: 50;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; z-index: 50;
     }
     .nav-btn {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      padding: 7px 4px;
-      border-radius: 12px;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      background: transparent;
-      border: none;
-      cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
-      position: relative;
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+      padding: 7px 4px; border-radius: 12px; font-size: 11px; font-weight: 600;
+      color: var(--muted); background: transparent; border: none; cursor: pointer; position: relative;
     }
-    .nav-btn.active { color: var(--text); background: rgba(255, 255, 255, 0.08); }
-    .nav-badge {
-      position: absolute;
-      top: 4px;
-      right: 16px;
-      min-width: 16px;
-      height: 16px;
-      padding: 0 4px;
-      border-radius: 999px;
-      background: #38bdf8;
-      color: #051923;
-      font-size: 10px;
-      font-weight: 800;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
+    .nav-btn.active { color: var(--text); background: rgba(255,255,255,0.08); }
     .pulse-day {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      padding: 7px 2px;
-      border-radius: 12px;
-      border: 1px solid transparent;
-      background: rgba(255, 255, 255, 0.03);
-      cursor: pointer;
-      transition: all 0.15s ease;
+      display: flex; flex-direction: column; align-items: center; gap: 4px;
+      padding: 7px 2px; border-radius: 12px; border: 1px solid transparent;
+      background: rgba(255,255,255,0.03); cursor: pointer;
     }
-    .pulse-day.selected {
-      background: rgba(56, 189, 248, 0.14);
-      border-color: rgba(56, 189, 248, 0.5);
-    }
+    .pulse-day.selected { background: rgba(56, 189, 248, 0.14); border-color: rgba(56, 189, 248, 0.5); }
     .toast {
-      position: fixed;
-      top: calc(14px + env(safe-area-inset-top));
-      left: 50%;
+      position: fixed; top: calc(14px + env(safe-area-inset-top)); left: 50%;
       transform: translateX(-50%) translateY(-16px);
-      background: #1e293b;
-      border: 1px solid rgba(56, 189, 248, 0.4);
-      color: #f8fafc;
-      padding: 9px 14px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 600;
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.22s ease;
-      z-index: 80;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.45);
-      max-width: 90vw;
-      white-space: nowrap;
+      background: #1e293b; border: 1px solid rgba(56, 189, 248, 0.4); color: #f8fafc;
+      padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 600;
+      opacity: 0; pointer-events: none; transition: all 0.22s ease; z-index: 80;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.45); max-width: 90vw; white-space: nowrap;
     }
     .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
     input[type="range"] { accent-color: #38bdf8; width: 100%; }
-    .set-dot {
-      width: 24px;
-      height: 24px;
-      border-radius: 999px;
-      border: 1.5px solid rgba(255,255,255,0.22);
-      background: rgba(255,255,255,0.03);
-      color: transparent;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .set-dot.done { background: #22c55e; border-color: #22c55e; color: #052010; }
     #bootBanner {
-      max-width: 440px;
-      margin: 16px auto;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: #1e293b;
-      border: 1px solid rgba(234, 179, 8, 0.35);
-      color: #e2e8f0;
-      font-size: 12px;
-      line-height: 1.5;
+      max-width: 440px; margin: 16px auto; padding: 12px 14px; border-radius: 12px;
+      background: #1e293b; border: 1px solid rgba(234, 179, 8, 0.35);
+      color: #e2e8f0; font-size: 12px; line-height: 1.5;
     }
     #bootBanner[hidden] { display: none !important; }
   </style>
@@ -290,7 +174,6 @@
     <button type="button" class="nav-btn" data-tab="body">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
       <span>Body &amp; Sync</span>
-      <span id="navSyncCount" class="nav-badge hidden">0</span>
     </button>
   </nav>
 
@@ -298,25 +181,10 @@
 const KEY = 'd-sleep-fuel-v131';
 const REPO_CFG_KEY = 'd-sleep-fuel-repo-cfg';
 const DATA_FILENAME = 'd-sleep-fuel.json';
-const FASTING_CFG_KEY = 'd-sleep-fuel-fast-goal';
-const FASTING_STAGES = [
-  { id: 'digest', minH: 0, maxH: 4, label: '消化吸收', range: '0–4h', color: '#94a3b8', desc: '餐后血糖与胰岛素上升，身体正在吸收刚吃下的碳水与蛋白。' },
-  { id: 'drop', minH: 4, maxH: 12, label: '血糖回落', range: '4–12h', color: '#38bdf8', desc: '消化基本结束，胰岛素逐步回落，开始动用储存的肝糖原。' },
-  { id: 'burn', minH: 12, maxH: 16, label: '糖原消耗', range: '12–16h', color: '#a78bfa', desc: '肝糖原持续消耗，脂肪供能比例上升，是 14:10 / 16:8 的核心区间。' },
-  { id: 'clean', minH: 16, maxH: 999, label: '估算清理窗', range: '16h+', color: '#22c55e', desc: '估算代谢清理活跃区间（基于一般代谢规律估算，非医学自噬实测；偏瘦人群不建议硬扛过久）。' }
-];
-function loadFastGoal() {
-  try {
-    const v = Number(localStorage.getItem(FASTING_CFG_KEY));
-    if (v === 14 || v === 16 || v === 18) return v;
-  } catch {}
-  return 16;
-}
-function saveFastGoal(h) {
-  try { localStorage.setItem(FASTING_CFG_KEY, String(h)); } catch {}
-}
 const TZ = 'Asia/Shanghai';
 const TARGETS = { kcal: 2500, protein: 120, carbs: 200, fat: 75 };
+
+// Zero-privacy-leak empty shell SEED (all personal data loads from Private Repo)
 const SEED = {
   sleep: [],
   food: [],
@@ -324,41 +192,50 @@ const SEED = {
   targets: { ...TARGETS }
 };
 
-const SEED_WEIGHTS = [];
+const FAST_MILESTONES = [
+  { id: 'm1', start: 0, end: 4, label: '消化', range: '0–4h', color: '#64748b', desc: '餐后血糖与胰岛素偏高，身体正在吸收营养。' },
+  { id: 'm2', start: 4, end: 12, label: '回落', range: '4–12h', color: '#38bdf8', desc: '消化结束，胰岛素回落，开始动用储存肝糖原。' },
+  { id: 'm3', start: 12, end: 16, label: '切换', range: '12–16h', color: '#a78bfa', desc: '糖原渐空，脂肪供能占比提升，日常最易坚持的健康段。' },
+  { id: 'm4', start: 16, end: 999, label: '自噬窗', range: '16h+', color: '#22c55e', desc: '估算代谢清理升温区间（基于一般代谢规律估算，非医学自噬实测；偏瘦人群不建议硬扛过久）。' }
+];
 
-const WORKOUT_PLAN = {
-  A: {
-    title: 'Day A · Push',
-    subtitle: '胸 / 肩 / 三头 · 居家推力',
-    exercises: [
-      { id: 'a-push', name: '宽 / 中 / 窄握俯卧撑（可调板）', sets: 4, rep: '10–15 次' },
-      { id: 'a-dips', name: 'Dips（椅凳反向臂屈伸）', sets: 3, rep: '10–12 次' },
-      { id: 'a-lat', name: 'Lateral raises', sets: 3, rep: '12–15 次' }
-    ]
+const OFFTRACK_META = {
+  alcohol: {
+    icon: '🥃', label: '饮酒', badgeCls: 'bg-red-500/20 text-red-300 border-red-400/35',
+    why: '酒精会优先占用肝脏代谢并暂停脂肪氧化，同时明显压低夜间深睡 / REM 质量、放大次日脱水。',
+    reset: '今天多喝水 + 电解质，别硬扛超长断食，把 120g 蛋白吃够帮身体回血。'
   },
-  B: {
-    title: 'Day B · Pull + Legs',
-    subtitle: '背 / 臀腿 / 核心 · 居家拉力',
-    exercises: [
-      { id: 'b-row', name: 'Doorframe / 桌底 rows', sets: 4, rep: '10–12 次' },
-      { id: 'b-glute', name: 'Glute bridges / 单腿臀桥', sets: 3, rep: '12–15 次' },
-      { id: 'b-wall', name: '靠墙静蹲 · 平板支撑', sets: 3, rep: '45–60 秒' }
-    ]
+  junk: {
+    icon: '🍟', label: '高油炸物 / 零食', badgeCls: 'bg-amber-500/20 text-amber-300 border-amber-400/35',
+    why: '精制碳水叠加高温油脂容易拉爆单日脂肪预算、引起血糖骤升骤降与水肿。',
+    reset: '下一顿清淡少油 + 多绿叶菜 + 瘦蛋白，不用靠极端节食硬补。'
+  },
+  latenight: {
+    icon: '🌙', label: '深夜重餐', badgeCls: 'bg-purple-500/20 text-purple-300 border-purple-400/35',
+    why: '睡前 2 小时内进食重油重碳水会抬高夜间体温与心率，直接拖累睡眠恢复和次日断食节奏。',
+    reset: '下次尽量把最后一餐前移到睡前 3 小时，今晚早点停口。'
   }
 };
 
-const SEED_IDS = {
-  sleep: new Set((SEED.sleep || []).map(x => x.id)),
-  food: new Set((SEED.food || []).map(x => x.id)),
-  activity: new Set((SEED.activity || []).map(x => x.id)),
-  weights: new Set(SEED_WEIGHTS.map(x => x.id))
+const PUSHUP_MODES = {
+  chest: { label: '胸（宽/中）', cue: '核心绷紧不塌腰，下放控制 2 秒，胸部贴近板面再推起。' },
+  shoulder: { label: '肩（前倾）', cue: '重心略往前压、肘部内收 45°，感受前束发力，别耸肩。' },
+  back: { label: '背·三头（窄）', cue: '窄距夹紧身体两侧，推起时主动夹背与伸直手臂。' }
 };
 
+// Grounded in user's exact historical records (protein powder removed per request)
+const QUICK_STAPLES = [
+  { id: 'q-dami', label: '大米六件套', items: 'estimate · 大米先生 日常六件套（含蒸蛋+汤，快捷复记）', kcal: 1310, protein: 92, carbs: 100, fat: 56 },
+  { id: 'q-mian', label: '摊摊面(加牛+菜)', items: 'estimate · 重庆摊摊面+加牛肉+烫青菜（快捷复记）', kcal: 1010, protein: 64, carbs: 90, fat: 40 },
+  { id: 'q-hema', label: '盒马牛肉饭', items: 'estimate · 盒马洋葱肥牛烤肉饭（不含小番茄，快捷复记）', kcal: 820, protein: 30, carbs: 85, fat: 38 },
+  { id: 'q-tom', label: '小番茄 200g', items: 'label · 车厘小番茄 200g（快捷复记）', kcal: 44, protein: 2, carbs: 8, fat: 0 }
+];
+
 // ============================================================
-// STORAGE: load(), same-origin legacy import, mergeSeed(), Gist
+// STORAGE & GITHUB PRIVATE REPO TWO-WAY SYNC
 // ============================================================
 function emptyStore() {
-  return { sleep: [], food: [], activity: [], weights: [], targets: { ...TARGETS } };
+  return { sleep: [], food: [], activity: [], weights: [], habits: [], fasting: null, targets: { ...TARGETS } };
 }
 function parseStore(raw) {
   if (!raw) return null;
@@ -369,11 +246,11 @@ function parseStore(raw) {
       sleep: Array.isArray(d.sleep) ? d.sleep : [],
       food: Array.isArray(d.food) ? d.food : [],
       activity: Array.isArray(d.activity) ? d.activity : [],
-      weights: Array.isArray(d.weights) ? d.weights : []
+      weights: Array.isArray(d.weights) ? d.weights : [],
+      habits: Array.isArray(d.habits) ? d.habits : [],
+      fasting: d.fasting && typeof d.fasting === 'object' ? d.fasting : null
     };
-  } catch {
-    return null;
-  }
+  } catch { return null; }
 }
 function listLegacyKeys() {
   const keys = [];
@@ -393,14 +270,15 @@ function importLegacyRecords(data) {
     sleep: new Set((data.sleep || []).map(x => x && x.id).filter(Boolean)),
     food: new Set((data.food || []).map(x => x && x.id).filter(Boolean)),
     activity: new Set((data.activity || []).map(x => x && x.id).filter(Boolean)),
-    weights: new Set((data.weights || []).map(x => x && x.id).filter(Boolean))
+    weights: new Set((data.weights || []).map(x => x && x.id).filter(Boolean)),
+    habits: new Set((data.habits || []).map(x => x && x.id).filter(Boolean))
   };
   for (const k of listLegacyKeys()) {
     let raw = null;
     try { raw = localStorage.getItem(k); } catch {}
     const legacy = parseStore(raw);
     if (!legacy) continue;
-    for (const kind of ['sleep', 'food', 'activity', 'weights']) {
+    for (const kind of ['sleep', 'food', 'activity', 'weights', 'habits']) {
       for (const rec of (legacy[kind] || [])) {
         if (!rec || !rec.id || have[kind].has(rec.id)) continue;
         data[kind].push(rec);
@@ -411,57 +289,13 @@ function importLegacyRecords(data) {
   }
   return changed;
 }
-function mergeSeed(data) {
-  let changed = false;
-  const sleepMap = Object.fromEntries(data.sleep.map(s => [s.id, s]));
-  for (const s of SEED.sleep) {
-    if (!sleepMap[s.id]) { data.sleep.push({ ...s }); changed = true; }
-    else {
-      const cur = sleepMap[s.id];
-      let u = false;
-      for (const k of ['date','start','end','note']) {
-        if (s[k] !== undefined && cur[k] !== s[k]) { cur[k] = s[k]; u = true; }
-      }
-      if (u) changed = true;
-    }
-  }
-  const foodMap = Object.fromEntries(data.food.map(f => [f.id, f]));
-  for (const f of SEED.food) {
-    if (!foodMap[f.id]) { data.food.push({ ...f }); changed = true; }
-    else {
-      const cur = foodMap[f.id];
-      let u = false;
-      for (const k of ['kcal','protein','carbs','fat','date','time','items','status']) {
-        if (f[k] != null && cur[k] !== f[k]) { cur[k] = f[k]; u = true; }
-      }
-      if (u) changed = true;
-    }
-  }
-  const actMap = Object.fromEntries(data.activity.map(a => [a.id, a]));
-  for (const a of (SEED.activity || [])) {
-    if (!actMap[a.id]) { data.activity.push({ ...a }); changed = true; }
-    else {
-      const cur = actMap[a.id];
-      let u = false;
-      for (const k of ['kcal','date','time','items','type','minutes','distance']) {
-        if (a[k] != null && cur[k] !== a[k]) { cur[k] = a[k]; u = true; }
-      }
-      if (u) changed = true;
-    }
-  }
-  data.weights = Array.isArray(data.weights) ? data.weights : [];
-  const wMap = Object.fromEntries(data.weights.map(w => [w.id, w]));
-  for (const w of SEED_WEIGHTS) {
-    if (!wMap[w.id]) { data.weights.push({ ...w }); changed = true; }
-  }
-  return changed;
-}
 function mergeRemoteData(localData, remoteData) {
   if (!remoteData || typeof remoteData !== 'object') return false;
   let changed = false;
-  for (const kind of ['sleep', 'food', 'activity', 'weights']) {
+  for (const kind of ['sleep', 'food', 'activity', 'weights', 'habits']) {
+    localData[kind] = Array.isArray(localData[kind]) ? localData[kind] : [];
     const arr = Array.isArray(remoteData[kind]) ? remoteData[kind] : [];
-    const map = new Map((localData[kind] || []).map(x => [x.id, x]));
+    const map = new Map(localData[kind].map(x => [x.id, x]));
     for (const item of arr) {
       if (!item || !item.id) continue;
       if (!map.has(item.id)) {
@@ -470,13 +304,19 @@ function mergeRemoteData(localData, remoteData) {
         changed = true;
       } else {
         const cur = map.get(item.id);
-        const curTs = Number(cur._updatedAt || 0);
-        const remTs = Number(item._updatedAt || 0);
-        if (remTs > curTs) {
+        if (Number(item._updatedAt || 0) > Number(cur._updatedAt || 0)) {
           Object.assign(cur, item);
           changed = true;
         }
       }
+    }
+  }
+  if (remoteData.fasting && typeof remoteData.fasting === 'object') {
+    const locTs = Number((localData.fasting && localData.fasting._updatedAt) || 0);
+    const remTs = Number(remoteData.fasting._updatedAt || 0);
+    if (!localData.fasting || remTs > locTs) {
+      localData.fasting = { ...remoteData.fasting };
+      changed = true;
     }
   }
   return changed;
@@ -485,27 +325,14 @@ function load() {
   try {
     const raw = localStorage.getItem(KEY);
     const parsed = parseStore(raw);
-    const data = parsed ? {
-      sleep: parsed.sleep,
-      food: parsed.food,
-      activity: parsed.activity,
-      weights: parsed.weights,
-      targets: { ...TARGETS }
-    } : emptyStore();
+    const data = parsed ? { ...parsed, targets: { ...TARGETS } } : emptyStore();
     let changed = !parsed;
     if (importLegacyRecords(data)) changed = true;
-    if (mergeSeed(data)) changed = true;
     data.targets = { ...TARGETS };
     if (changed) localStorage.setItem(KEY, JSON.stringify(data));
     return data;
   } catch {
-    return {
-      sleep: SEED.sleep.map(x => ({ ...x })),
-      food: SEED.food.map(x => ({ ...x })),
-      activity: (SEED.activity || []).map(x => ({ ...x })),
-      weights: SEED_WEIGHTS.map(x => ({ ...x })),
-      targets: { ...TARGETS }
-    };
+    return emptyStore();
   }
 }
 function saveLocal(data) {
@@ -536,13 +363,9 @@ function b64ToUtf8(b64) {
 }
 
 // ============================================================
-// EXACT PROCESS S & TIME HELPERS (Preserved verbatim)
+// TIME, PROCESS S & 3-FACTOR RECOVERY
 // ============================================================
-const TAU_WAKE = 18.2;
-const TAU_SLEEP = 4.2;
-const S_BED = 0.62;
-const S_WAKE_EQ = 0.09;
-const S_SPAN = 0.53;
+const TAU_WAKE = 18.2, TAU_SLEEP = 4.2, S_BED = 0.62, S_SPAN = 0.53;
 
 function durationMin(start, end) {
   if (!start || !end) return 0;
@@ -556,17 +379,13 @@ function isOpenSleep(s) { return !s || !s.end; }
 function fmtDur(mins) {
   const m = Math.max(0, Math.round(mins));
   const h = Math.floor(m / 60), r = m % 60;
-  return r ? `${h}h ${r}m` : `${h}h`;
+  return h ? (r ? `${h}h ${r}m` : `${h}h`) : `${r}m`;
 }
 function todayStr() {
-  return new Intl.DateTimeFormat('en-CA', {
-    timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit'
-  }).format(new Date());
+  return new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date());
 }
 function nowTimeStr() {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false
-  }).format(new Date());
+  const parts = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
   return parts.startsWith('24:') ? '00:' + parts.slice(3) : parts;
 }
 function uid(prefix) { return prefix + '-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); }
@@ -591,8 +410,6 @@ function dayLabel(date) {
   if (date === addDays(today, -1)) return 'Yesterday';
   return date.slice(5);
 }
-
-// FIXED mealTitle(): preserves middot inside shop/dish names
 function mealTitle(f) {
   if (f && f.title && String(f.title).trim()) return String(f.title).trim();
   const raw = String((f && f.items) || '').trim();
@@ -605,12 +422,10 @@ function mealTitle(f) {
   const picked = parts[i] || parts[0] || 'Meal';
   return picked.length > 40 ? picked.slice(0, 39) + '…' : picked;
 }
-
 function sleepStartDate(s) {
   if (!s || !s.start || !s.date) return null;
   const [sh, sm] = s.start.split(':').map(Number);
-  const y = +s.date.slice(0,4), mo = +s.date.slice(5,7) - 1, d = +s.date.slice(8,10);
-  return new Date(Date.UTC(y, mo, d, sh - 8, sm));
+  return new Date(Date.UTC(+s.date.slice(0,4), +s.date.slice(5,7) - 1, +s.date.slice(8,10), sh - 8, sm));
 }
 function sleepEndDate(s) {
   if (isOpenSleep(s)) return null;
@@ -625,13 +440,11 @@ function sleepEndDate(s) {
   return new Date(Date.UTC(y, mo, d, eh - 8, em));
 }
 function lastWake(data) {
-  if (!data.sleep || !data.sleep.length) return null;
   let best = null;
-  for (const s of data.sleep) {
+  for (const s of (data.sleep || [])) {
     if (isOpenSleep(s)) continue;
     const end = sleepEndDate(s);
-    if (!end) continue;
-    if (!best || end > best.end) best = { s, end };
+    if (end && (!best || end > best.end)) best = { s, end };
   }
   return best;
 }
@@ -639,10 +452,8 @@ function closedSleepIntervals(data) {
   const out = [];
   for (const s of (data.sleep || [])) {
     if (isOpenSleep(s)) continue;
-    const start = sleepStartDate(s);
-    const end = sleepEndDate(s);
-    if (!start || !end || end <= start) continue;
-    out.push({ s, start, end });
+    const start = sleepStartDate(s), end = sleepEndDate(s);
+    if (start && end && end > start) out.push({ s, start, end });
   }
   out.sort((a, b) => a.start - b.start);
   return out;
@@ -657,135 +468,121 @@ function sleepMinutesInWindow(intervals, winStart, winEnd) {
   return Math.round(mins);
 }
 function clamp01(x) { return Math.max(0, Math.min(1, x)); }
-function stepWake(S, hours) {
-  if (hours <= 0) return clamp01(S);
-  return clamp01(1 - (1 - S) * Math.exp(-hours / TAU_WAKE));
-}
-function stepSleep(S, hours) {
-  if (hours <= 0) return clamp01(S);
-  return clamp01(S * Math.exp(-hours / TAU_SLEEP));
-}
+function stepWake(S, h) { return h <= 0 ? clamp01(S) : clamp01(1 - (1 - S) * Math.exp(-h / TAU_WAKE)); }
+function stepSleep(S, h) { return h <= 0 ? clamp01(S) : clamp01(S * Math.exp(-h / TAU_SLEEP)); }
 function processSAt(intervals, at, s0 = S_BED) {
   if (!intervals.length || !at) return s0;
-  let S = s0;
-  let t = intervals[0].start;
+  let S = s0, t = intervals[0].start;
   if (at <= t) return S;
   for (const it of intervals) {
     if (it.start >= at) break;
     if (it.start > t) {
       const wakeEnd = at < it.start ? at : it.start;
-      S = stepWake(S, (wakeEnd - t) / 36e5);
-      t = wakeEnd;
+      S = stepWake(S, (wakeEnd - t) / 36e5); t = wakeEnd;
       if (t >= at) return S;
     }
     const sleepEnd = at < it.end ? at : it.end;
     if (sleepEnd > t) {
-      S = stepSleep(S, (sleepEnd - t) / 36e5);
-      t = sleepEnd;
+      S = stepSleep(S, (sleepEnd - t) / 36e5); t = sleepEnd;
       if (t >= at) return S;
     }
   }
   if (at > t) S = stepWake(S, (at - t) / 36e5);
   return S;
 }
-function recoveryFromS(S) {
-  const pct = Math.round((S_BED - S) / S_SPAN * 100);
-  return Math.max(1, Math.min(99, pct));
-}
+function recoveryFromS(S) { return Math.max(1, Math.min(99, Math.round((S_BED - S) / S_SPAN * 100))); }
 function shanghaiHour(date) {
-  const parts = new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false
-  }).format(date).split(':');
-  return +parts[0] + +parts[1] / 60;
+  const p = new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(date).split(':');
+  return (+p[0] % 24) + +p[1] / 60;
 }
-function median(nums) {
-  if (!nums.length) return null;
-  const a = [...nums].sort((x, y) => x - y);
-  const m = Math.floor(a.length / 2);
-  return a.length % 2 ? a[m] : (a[m - 1] + a[m]) / 2;
-}
-function lastClosedBout(intervals, wake) {
-  if (wake) {
-    const hit = intervals.filter(it => it.end.getTime() === wake.end.getTime()).pop();
-    if (hit) return hit;
-  }
-  return intervals.length ? intervals[intervals.length - 1] : null;
-}
-function fmtAwakeShort(date) {
-  return new Intl.DateTimeFormat('en-GB', {
-    timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false
-  }).format(date);
-}
-function fmtAwakeDay(date) {
-  return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric' }).format(date);
-}
-function awakeDuration(from) {
-  const mins = Math.max(0, Math.round((Date.now() - from.getTime()) / 60000));
-  return fmtDur(mins);
-}
-function boutClockRange(it) {
-  if (!it) return '';
-  const a = it.s && it.s.start ? it.s.start : fmtAwakeShort(it.start);
-  const b = it.s && it.s.end ? it.s.end : fmtAwakeShort(it.end);
-  return a + '–' + b;
-}
+function fmtAwakeShort(date) { return new Intl.DateTimeFormat('en-GB', { timeZone: TZ, hour: '2-digit', minute: '2-digit', hour12: false }).format(date); }
+function fmtAwakeDay(date) { return new Intl.DateTimeFormat('en-US', { timeZone: TZ, month: 'short', day: 'numeric' }).format(date); }
+function awakeDuration(from) { return fmtDur(Math.max(0, Math.round((Date.now() - from.getTime()) / 60000))); }
 function boutMins(it) { return it ? Math.round((it.end - it.start) / 60000) : 0; }
+function boutClockRange(it) { return it ? (it.s.start + '–' + it.s.end) : ''; }
 function recoveryColor(pct) {
   if (pct >= 67) return { stroke: '#22c55e', label: 'Green' };
   if (pct >= 34) return { stroke: '#eab308', label: 'Yellow' };
   return { stroke: '#ef4444', label: 'Red' };
 }
-function recoveryCoach(intervals, wake, recovery) {
-  if (!wake) return 'Log a sleep to estimate recovery from your sleep history.';
-  const last = lastClosedBout(intervals, wake);
-  const prev = last ? intervals.filter(it => it.end < last.start).pop() : null;
-  const parts = [];
-  if (recovery >= 67) parts.push('<strong>Green-ish at wake.</strong> Sleep pressure looks reasonably paid down.');
-  else if (recovery >= 34) parts.push('<strong>Yellow at wake.</strong> Sleep pressure is only partly paid down.');
-  else parts.push('<strong>Low at wake.</strong> Logged sleep left sleep pressure still high.');
-  if (last) {
-    const lastDur = fmtDur(boutMins(last));
-    const range = boutClockRange(last);
-    const verb = boutMins(last) < 300 ? '只睡了' : '睡了';
-    if (prev) {
-      const gapMins = Math.max(0, Math.round((last.start - prev.end) / 60000));
-      parts.push(`上次${verb} ${lastDur}（${range}），距前一段醒了约 ${fmtDur(gapMins)}。`);
-    } else {
-      parts.push(`上次${verb} ${lastDur}（${range}）。`);
+
+// Auto-detect Off-Track events from food + manual habits!
+const ALC_RE = /(whiskey|whisky|jim beam|beer|wine|vodka|sake|cocktail|alcohol|威士忌|喝酒|饮酒|啤酒|红酒|白酒|清酒|烧酒|鸡尾酒|调酒)/i;
+const JUNK_RE = /(薯条|potato pops|麦当劳|肯德基|炸鸡|薯片|calbee|汉堡|奶茶|蛋糕|甜品|油炸|鸡柳|炸鱿鱼|糍粑)/i;
+
+function getCombinedOfftrack(data, daysBack) {
+  const today = todayStr();
+  const cutoff = addDays(today, -(daysBack - 1));
+  const items = [];
+  const seen = new Set();
+
+  // 1. Manual habits first
+  for (const h of (data.habits || [])) {
+    if (!h || !h.date || h.date < cutoff) continue;
+    items.push({ id: h.id, date: h.date, time: h.time || '', type: h.type || 'junk', note: h.note || OFFTRACK_META[h.type || 'junk'].label, manual: true });
+    seen.add(h.date + ':' + h.type);
+  }
+  // 2. Auto-detect from food logs (zero changes needed from 薄肌酱!)
+  for (const f of (data.food || [])) {
+    if (!f || f.status === 'pending' || !f.date || f.date < cutoff) continue;
+    const txt = String(f.items || '');
+    const tStr = String(f.time || '');
+    const m = tStr.match(/(\d{1,2}):(\d{2})/);
+    const hr = m ? Number(m[1]) : 12;
+    let detected = null;
+    if (ALC_RE.test(txt)) detected = 'alcohol';
+    else if (JUNK_RE.test(txt)) detected = 'junk';
+    else if ((hr >= 0 && hr <= 4) && num(f.kcal) >= 600) detected = 'latenight';
+    if (detected && !seen.has(f.date + ':' + detected)) {
+      items.push({ id: 'auto-' + f.id, date: f.date, time: f.time || '', type: detected, note: mealTitle(f) + '（自动识别）', manual: false });
+      seen.add(f.date + ':' + detected);
     }
   }
-  parts.push('Not a Whoop-style HRV score.');
-  if (last) {
-    const weekAgo = new Date(wake.end.getTime() - 168 * 36e5);
-    const priorEnds = intervals.filter(it => it.end > weekAgo && it.end < last.start).map(it => shanghaiHour(it.end));
-    const typ = median(priorEnds);
-    const wakeH = shanghaiHour(wake.end);
-    if (typ != null && typ - wakeH >= 6) {
-      parts.push('这次醒来比近一周习惯早很多。');
-    }
+  return items.sort((a, b) => (b.date + b.time).localeCompare(a.date + a.time));
+}
+
+function computeThreeFactorRecovery(data) {
+  const wake = lastWake(data);
+  const intervals = closedSleepIntervals(data);
+  if (!wake || !intervals.length) {
+    return { composite: 1, processSPct: 1, circadianPct: 50, debtPct: 50, recentAlc: false, wake: null, intervals, sleep24: 0, avg7d: 0, lastBout: null };
   }
-  return parts.join(' ');
+  const sleep24 = sleepMinutesInWindow(intervals, new Date(wake.end.getTime() - 24 * 36e5), wake.end);
+  const sleep7d = sleepMinutesInWindow(intervals, new Date(wake.end.getTime() - 168 * 36e5), wake.end);
+  const avg7d = sleep7d ? Math.round(sleep7d / 7) : 0;
+  const S = processSAt(intervals, wake.end);
+  const processSPct = recoveryFromS(S);
+  const lastBout = intervals.filter(it => it.end.getTime() === wake.end.getTime()).pop() || intervals[intervals.length - 1];
+
+  // Circadian alignment (distance from 23:30) + 7d regularity
+  const onsetH = shanghaiHour(lastBout.start);
+  let dist = Math.abs(onsetH - 23.5);
+  if (dist > 12) dist = 24 - dist;
+  const alignScore = Math.max(25, Math.round(100 - Math.max(0, dist - 1.5) * 9));
+
+  const recent = intervals.slice(-7);
+  const onsets = recent.map(iv => { let h = shanghaiHour(iv.start); if (h > 18) h -= 24; return h; });
+  const meanO = onsets.reduce((a, b) => a + b, 0) / onsets.length;
+  const avgDev = onsets.reduce((a, b) => a + Math.abs(b - meanO), 0) / onsets.length;
+  const regScore = Math.max(30, Math.round(100 - avgDev * 14));
+  const circadianPct = Math.round(alignScore * 0.65 + regScore * 0.35);
+
+  const debtPct = Math.max(20, Math.min(100, Math.round((avg7d / 450) * 100)));
+  const recentAlc = getCombinedOfftrack(data, 2).some(h => h.type === 'alcohol');
+  const raw = Math.round(processSPct * 0.55 + circadianPct * 0.25 + debtPct * 0.20) - (recentAlc ? 8 : 0);
+  const composite = Math.max(1, Math.min(99, raw));
+  return { composite, processSPct, circadianPct, debtPct, recentAlc, wake, intervals, sleep24, avg7d, lastBout };
 }
-function sleep24OverlapNote(intervals, wake, sleep24) {
-  const last = lastClosedBout(intervals, wake);
-  if (!last || !wake || !sleep24) return '';
-  const winStart = new Date(wake.end.getTime() - 24 * 36e5);
-  const lastInWin = sleepMinutesInWindow([last], winStart, wake.end);
-  const earlier = sleep24 - lastInWin;
-  if (earlier <= 0) return '';
-  return `Sleep 24h includes ${fmtDur(earlier)} from earlier sleep still in the window.`;
-}
+
 function estimateBurn(a) {
   if (a.kcal != null && a.kcal !== '') return num(a.kcal);
   const mins = num(a.minutes);
   const perMin = { cardio: 7, strength: 6, mobility: 3, walk: 4, other: 5 }[a.type || 'other'] || 5;
   return Math.round(mins * perMin);
 }
-function typeLabel(type) {
-  return ({ cardio: 'Cardio', strength: 'Strength', mobility: 'Mobility', walk: 'Walk', other: 'Other' })[type] || 'Other';
-}
-function strainLabel(burn, actCount) {
-  if (actCount === 0 || burn < 40) return { label: 'Rest', tone: 'text-slate-400' };
+function typeLabel(t) { return ({ cardio: 'Cardio', strength: 'Strength', mobility: 'Mobility', walk: 'Walk', other: 'Other' })[t] || 'Other'; }
+function strainLabel(burn, cnt) {
+  if (cnt === 0 || burn < 40) return { label: 'Rest', tone: 'text-slate-400' };
   if (burn < 150) return { label: 'Low', tone: 'text-sky-400' };
   if (burn < 350) return { label: 'Mod', tone: 'text-amber-400' };
   return { label: 'High', tone: 'text-emerald-400' };
@@ -794,16 +591,11 @@ function dayActivities(data, date) {
   return (data.activity || []).filter(a => a.date === date).sort((a,b) => String(a.time || '').localeCompare(String(b.time || '')));
 }
 function dayTotals(data, date) {
-  const meals = data.food.filter(f => f.date === date && f.status !== 'pending');
-  const pending = data.food.filter(f => f.date === date && f.status === 'pending');
+  const meals = (data.food || []).filter(f => f.date === date && f.status !== 'pending');
+  const pending = (data.food || []).filter(f => f.date === date && f.status === 'pending');
   const acts = dayActivities(data, date);
   const t = { kcal: 0, protein: 0, carbs: 0, fat: 0, count: meals.length, pending: pending.length, burn: 0, actCount: acts.length };
-  for (const f of meals) {
-    t.kcal += num(f.kcal);
-    t.protein += num(f.protein);
-    t.carbs += num(f.carbs);
-    t.fat += num(f.fat);
-  }
+  for (const f of meals) { t.kcal += num(f.kcal); t.protein += num(f.protein); t.carbs += num(f.carbs); t.fat += num(f.fat); }
   for (const a of acts) t.burn += estimateBurn(a);
   return { ...t, meals: [...meals, ...pending].sort((a,b) => String(a.time || '').localeCompare(String(b.time || ''))), activities: acts };
 }
@@ -814,44 +606,39 @@ function mealTimestampMs(f) {
   if (!f || !f.date) return null;
   const m = String(f.time || '').match(/(\d{1,2}):(\d{2})/);
   if (!m) return null;
-  const hh = String(Number(m[1])).padStart(2, '0');
-  const mm = m[2];
-  return Date.parse(f.date + 'T' + hh + ':' + mm + ':00+08:00');
+  return Date.parse(f.date + 'T' + String(Number(m[1])).padStart(2, '0') + ':' + m[2] + ':00+08:00');
 }
-function computeFasting(data) {
-  const eaten = (data.food || [])
-    .filter(f => f.status !== 'pending')
-    .map(f => ({ f, ts: mealTimestampMs(f) }))
-    .filter(x => x.ts != null && Number.isFinite(x.ts))
-    .sort((a, b) => a.ts - b.ts);
+function getFastingStatus(data) {
+  const fState = data.fasting;
+  if (fState && fState.mode === 'eating' && fState.eatWindowStartMs) {
+    return { isEating: true, eatElapsedMins: Math.max(0, Math.round((Date.now() - fState.eatWindowStartMs) / 60000)), fastMins: 0, source: 'manual' };
+  }
+  if (fState && fState.mode === 'fasting' && fState.lastMealEndMs) {
+    return { isEating: false, fastMins: Math.max(0, Math.round((Date.now() - fState.lastMealEndMs) / 60000)), source: 'manual', endMs: fState.lastMealEndMs };
+  }
+  // Fallback to latest eaten food timestamp
+  const eaten = (data.food || []).filter(f => f.status !== 'pending').map(f => ({ f, ts: mealTimestampMs(f) })).filter(x => x.ts != null).sort((a,b) => a.ts - b.ts);
   if (!eaten.length) return null;
   const last = eaten[eaten.length - 1];
-  const nowMs = Date.now();
-  const fastMins = Math.max(0, Math.round((nowMs - last.ts) / 60000));
-  const fastHours = fastMins / 60;
-  const stage = FASTING_STAGES.find(s => fastHours >= s.minH && fastHours < s.maxH) || FASTING_STAGES[FASTING_STAGES.length - 1];
-  const today = todayStr();
-  const todayEaten = eaten.filter(x => x.f.date === today);
-  const firstToday = todayEaten.length ? todayEaten[0] : null;
-  return { last, fastMins, fastHours, stage, firstToday };
+  return { isEating: false, fastMins: Math.max(0, Math.round((Date.now() - last.ts) / 60000)), source: 'auto', endMs: last.ts };
 }
 
 // ============================================================
-// STATE & GITHUB GIST TWO-WAY SYNC
+// STATE & CLOUD SYNC (Zero 147-flash on boot!)
 // ============================================================
 const state = {
   data: load(),
   repoCfg: loadRepoCfg(),
   remoteSha: '',
-  syncedIds: { sleep: new Set(), food: new Set(), activity: new Set(), weights: new Set() },
-  syncState: 'idle', // 'idle' | 'syncing' | 'ok' | 'err'
+  syncState: 'idle',
   lastSyncAt: '',
   tab: 'today',
   viewDate: todayStr(),
   fuelMode: 'eaten',
-  fastGoal: loadFastGoal(),
-  selectedFastStage: null,
   showRecoveryInfo: false,
+  showFastGuide: false,
+  selectedFastId: null,
+  selectedOfftrackType: null,
   showSim: false,
   sim: { p: 35, c: 55, f: 16, name: '试算加餐' },
   showAddMeal: false,
@@ -863,12 +650,23 @@ const state = {
   showAllSleepLog: false,
   expandedNotes: {},
   confirmDelete: null,
-  workoutDay: 'A',
-  workoutSets: {},
-  workoutStartedAt: null,
+  // Smart PT Train state
+  pushupMode: 'chest',
+  pushupCount: 0,
+  pushupTarget: 100,
+  squatCount: 0,
+  squatTarget: 60,
+  plankSec: 0,
+  plankRunning: false,
+  plankInterval: null,
+  plankSets: [],
   timerSec: 0,
   timerInterval: null
 };
+
+function isCloudConfigured() {
+  return !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
+}
 
 let toastTimer = null;
 function showToast(msg) {
@@ -886,31 +684,25 @@ function repoApiUrl() {
 }
 
 async function pullFromRepo(silent) {
-  const { owner, repo, token } = state.repoCfg;
-  if (!owner || !repo || !token) return;
+  if (!isCloudConfigured()) return;
   state.syncState = 'syncing';
   renderHeaderOnly();
   try {
     const res = await fetch(repoApiUrl() + '?t=' + Date.now(), {
-      headers: { 'Authorization': 'Bearer ' + token, 'Accept': 'application/vnd.github+json' }
+      headers: { 'Authorization': 'Bearer ' + state.repoCfg.token, 'Accept': 'application/vnd.github+json' }
     });
     if (res.status === 404) {
-      state.remoteSha = '';
-      state.syncState = 'ok';
-      state.lastSyncAt = nowTimeStr();
-      if (!silent) showToast('私有仓库已连通，等待首次写入');
-      render();
-      return;
+      state.remoteSha = ''; state.syncState = 'ok'; state.lastSyncAt = nowTimeStr();
+      if (!silent) showToast('私有仓库已连通');
+      render(); return;
     }
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     state.remoteSha = json.sha || '';
     if (json.content) {
       const remote = JSON.parse(b64ToUtf8(json.content));
-      const changed = mergeRemoteData(state.data, remote);
-      if (changed) saveLocal(state.data);
+      if (mergeRemoteData(state.data, remote)) saveLocal(state.data);
     }
-    markAllSynced();
     state.syncState = 'ok';
     state.lastSyncAt = nowTimeStr();
     if (!silent) showToast('已从 GitHub 私有仓库同步最新数据');
@@ -923,8 +715,7 @@ async function pullFromRepo(silent) {
 }
 
 async function pushToRepo(silent, isRetry) {
-  const { owner, repo, token } = state.repoCfg;
-  if (!owner || !repo || !token) return;
+  if (!isCloudConfigured()) return;
   state.syncState = 'syncing';
   renderHeaderOnly();
   try {
@@ -934,17 +725,19 @@ async function pushToRepo(silent, isRetry) {
       sleep: state.data.sleep,
       food: state.data.food,
       activity: state.data.activity,
-      weights: state.data.weights
+      weights: state.data.weights,
+      habits: state.data.habits || [],
+      fasting: state.data.fasting || null
     };
     const body = {
-      message: 'sync from D Sleep & Fuel app (' + todayStr() + ' ' + nowTimeStr() + ')',
+      message: 'sync from D Sleep & Fuel v5 (' + todayStr() + ' ' + nowTimeStr() + ')',
       content: utf8ToB64(JSON.stringify(payload, null, 2))
     };
     if (state.remoteSha) body.sha = state.remoteSha;
     const res = await fetch(repoApiUrl(), {
       method: 'PUT',
       headers: {
-        'Authorization': 'Bearer ' + token,
+        'Authorization': 'Bearer ' + state.repoCfg.token,
         'Accept': 'application/vnd.github+json',
         'Content-Type': 'application/json'
       },
@@ -957,52 +750,24 @@ async function pushToRepo(silent, isRetry) {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     const json = await res.json();
     if (json && json.content && json.content.sha) state.remoteSha = json.content.sha;
-    markAllSynced();
     state.syncState = 'ok';
     state.lastSyncAt = nowTimeStr();
-    render();
+    renderHeaderOnly();
     if (!silent) showToast('已自动同步到 GitHub 私有仓库');
-  } catch (err) {
+  } catch {
     state.syncState = 'err';
     renderHeaderOnly();
     if (!silent) showToast('云端推送失败，已保存在本机');
   }
 }
 
-function markAllSynced() {
-  for (const col of ['sleep', 'food', 'activity', 'weights']) {
-    state.syncedIds[col] = new Set((state.data[col] || []).map(x => x.id));
-  }
-}
 function persistAndSync() {
   saveLocal(state.data);
-  if (state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token) {
-    pushToRepo(true, false);
-  }
-}
-
-function isCloudConfigured() {
-  return !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
-}
-function getLocalOnlyChanges() {
-  const res = { sleep: [], food: [], activity: [], weights: [] };
-  if (isCloudConfigured() && state.syncState === 'ok') return res;
-  for (const col of ['sleep', 'food', 'activity', 'weights']) {
-    for (const item of (state.data[col] || [])) {
-      if (!SEED_IDS[col].has(item.id) && !state.syncedIds[col].has(item.id)) {
-        res[col].push(item);
-      }
-    }
-  }
-  return res;
-}
-function countLocalChanges() {
-  const c = getLocalOnlyChanges();
-  return c.sleep.length + c.food.length + c.activity.length + c.weights.length;
+  if (isCloudConfigured()) pushToRepo(true, false);
 }
 
 // ============================================================
-// RENDER VIEWS
+// RENDER HEADER & 4 TABS
 // ============================================================
 function renderHeaderOnly() {
   const topSub = document.getElementById('topSub');
@@ -1010,9 +775,8 @@ function renderHeaderOnly() {
 
   const cloudPill = document.getElementById('cloudPill');
   if (cloudPill) {
-    const configured = !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
-    if (!configured) {
-      cloudPill.innerHTML = '<button type="button" class="pill bg-white/5 text-slate-400 border border-white/10 cursor-pointer" data-nav-jump="body">Local</button>';
+    if (!isCloudConfigured()) {
+      cloudPill.innerHTML = '<button type="button" class="pill bg-white/5 text-slate-400 border border-white/10 cursor-pointer" data-nav-jump="body">未连接</button>';
     } else if (state.syncState === 'syncing') {
       cloudPill.innerHTML = '<span class="pill bg-sky-500/20 text-sky-300 border border-sky-400/30">Syncing…</span>';
     } else if (state.syncState === 'err') {
@@ -1022,111 +786,77 @@ function renderHeaderOnly() {
     }
   }
 
-  const localCount = countLocalChanges();
   const badge = document.getElementById('syncQuickBadge');
   if (badge) {
-    badge.innerHTML = localCount > 0
-      ? '<button type="button" class="pill bg-sky-500/20 text-sky-300 border border-sky-400/35 cursor-pointer" data-nav-jump="body">待同步 ' + localCount + ' ›</button>'
-      : '<span class="pill bg-white/5 text-slate-400 border border-white/10">v131</span>';
-  }
-  const navBadge = document.getElementById('navSyncCount');
-  if (navBadge) {
-    if (localCount > 0) {
-      navBadge.textContent = String(localCount);
-      navBadge.classList.remove('hidden');
-    } else {
-      navBadge.classList.add('hidden');
-    }
+    badge.innerHTML = '<span class="pill bg-white/5 text-slate-400 border border-white/10">v5</span>';
   }
 }
 
 function renderTodayTab() {
   const today = todayStr();
   if (!state.viewDate || state.viewDate > today) state.viewDate = today;
-  const wake = lastWake(state.data);
-  const intervals = closedSleepIntervals(state.data);
-  const sleep24 = wake ? sleepMinutesInWindow(intervals, new Date(wake.end.getTime() - 24 * 36e5), wake.end) : 0;
-  const sleep7d = wake ? sleepMinutesInWindow(intervals, new Date(wake.end.getTime() - 168 * 36e5), wake.end) : 0;
-  const avg7d = sleep7d ? Math.round(sleep7d / 7) : 0;
-  const S = wake ? processSAt(intervals, wake.end) : S_BED;
-  const recovery = wake ? recoveryFromS(S) : 1;
-  const col = recoveryColor(recovery);
-
+  const rec = computeThreeFactorRecovery(state.data);
+  const col = recoveryColor(rec.composite);
   const r = 42, circ = 2 * Math.PI * r;
-  const dashOffset = circ * (1 - recovery / 100);
-  const lastBout = lastClosedBout(intervals, wake);
-  const lastDur = lastBout ? fmtDur(boutMins(lastBout)) : '—';
-  const lastRange = lastBout ? boutClockRange(lastBout) : '—';
-  const awakeStr = wake ? awakeDuration(wake.end) : '—';
-  const lastWakeLabel = wake ? fmtAwakeDay(wake.end) + ' ' + fmtAwakeShort(wake.end) : '—';
-  const overlapNote = sleep24OverlapNote(intervals, wake, sleep24);
-
+  const dashOffset = circ * (1 - rec.composite / 100);
+  const lastDur = rec.lastBout ? fmtDur(boutMins(rec.lastBout)) : '—';
+  const lastRange = rec.lastBout ? boutClockRange(rec.lastBout) : '—';
+  const awakeStr = rec.wake ? awakeDuration(rec.wake.end) : '—';
+  const lastWakeLabel = rec.wake ? fmtAwakeDay(rec.wake.end) + ' ' + fmtAwakeShort(rec.wake.end) : '—';
   const todayTot = dayTotals(state.data, today);
   const strain = strainLabel(todayTot.burn, todayTot.actCount);
-  let coach = recoveryCoach(intervals, wake, recovery);
-  if (todayTot.kcal > TARGETS.kcal * 1.1) {
-    coach += ` 今日热量偏高（~${Math.round(todayTot.kcal)}），下一顿清淡稳住。`;
-  } else if (todayTot.protein < TARGETS.protein * 0.85 && todayTot.count > 0) {
-    coach += ` 蛋白还差 ${Math.round(TARGETS.protein - todayTot.protein)}g，下一顿优先补瘦蛋白。`;
-  }
 
-  // 7-Day Pulse Strip
+  const setupBanner = (!isCloudConfigured() && state.data.sleep.length === 0 && state.data.food.length === 0)
+    ? '<section class="card border-sky-400/35 bg-sky-500/10 flex items-center justify-between gap-2">' +
+        '<div class="text-xs text-sky-200 leading-relaxed">填入你的 GitHub 私有仓库配置即可拉取全部个人数据。</div>' +
+        '<button type="button" class="btn btn-primary shrink-0" data-nav-jump="body">去连接 ›</button>' +
+      '</section>'
+    : '';
+
+  // Off-Track Radar
+  const recentHabits = getCombinedOfftrack(state.data, 7);
+  const latestHabit = recentHabits[0] || null;
+  const isAlert24h = !!(latestHabit && (latestHabit.date === today || latestHabit.date === addDays(today, -1)));
+  const activeType = state.selectedOfftrackType || (latestHabit ? latestHabit.type : 'alcohol');
+  const activeMeta = OFFTRACK_META[activeType] || OFFTRACK_META.alcohol;
+
+  // Fasting
+  const fs = getFastingStatus(state.data);
+  const isEating = !!(fs && fs.isEating);
+  const fastMins = fs && !fs.isEating ? fs.fastMins : 0;
+  const fastH = fastMins / 60;
+  const curStage = FAST_MILESTONES.find(m => fastH >= m.start && fastH < m.end) || FAST_MILESTONES[3];
+  const activeStage = state.selectedFastId ? (FAST_MILESTONES.find(m => m.id === state.selectedFastId) || curStage) : curStage;
+  const toAutoMins = Math.max(0, Math.round(16 * 60 - fastMins));
+  const fastPct = Math.min(100, Math.round((fastH / 20) * 100));
+
+  // 7-Day Pulse
   const pulseDays = [];
   for (let i = -6; i <= 0; i++) {
     const d = addDays(today, i);
     const f = dayTotals(state.data, d);
     const sm = daySleepMins(state.data, d);
+    const hasOff = recentHabits.some(h => h.date === d);
     pulseDays.push({
-      d,
-      sleepOk: sm >= 420,
-      hasSleep: sm > 0,
-      protOk: f.count > 0 && f.protein >= TARGETS.protein,
-      hasFuel: f.count > 0,
-      kcalOk: f.count > 0 && f.kcal <= TARGETS.kcal + 100,
-      kcalOver: f.count > 0 && f.kcal > TARGETS.kcal + 100
+      d, sleepOk: sm >= 420, hasSleep: sm > 0,
+      protOk: f.count > 0 && f.protein >= TARGETS.protein, hasFuel: f.count > 0,
+      kcalOver: f.count > 0 && f.kcal > TARGETS.kcal + 100, hasOff
     });
   }
-  const protHitDays = pulseDays.filter(x => x.protOk).length;
-  const sleepHitDays = pulseDays.filter(x => x.sleepOk).length;
 
+  // Fuel
   const vd = state.viewDate;
   const vf = dayTotals(state.data, vd);
   const isToday = vd === today;
   const simKcal = state.showSim ? Math.round(state.sim.p * 4 + state.sim.c * 4 + state.sim.f * 9) : 0;
-
-  let fuelBadge = '';
-  if (vf.count === 0) {
-    fuelBadge = '<span class="pill bg-slate-800 text-slate-300 border border-slate-700">今日待记餐</span>';
-  } else if (vf.kcal > TARGETS.kcal * 1.1) {
-    fuelBadge = '<span class="pill bg-red-500/15 text-red-300 border border-red-500/30">热量超标</span>';
-  } else if (vf.fat > TARGETS.fat * 1.1) {
-    fuelBadge = '<span class="pill bg-amber-500/15 text-amber-300 border border-amber-500/30">脂肪超标</span>';
-  } else if (vf.protein < TARGETS.protein) {
-    fuelBadge = '<span class="pill bg-amber-500/15 text-amber-300 border border-amber-500/30">蛋白还差 ' + Math.round(TARGETS.protein - vf.protein) + 'g</span>';
-  } else {
-    fuelBadge = '<span class="pill bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">今日目标内</span>';
-  }
-
-  const kcalVal = Math.round(vf.kcal);
-  const protVal = Math.round(vf.protein);
-  const kcalDisplay = state.fuelMode === 'eaten' ? kcalVal : Math.max(0, TARGETS.kcal - kcalVal);
-  const kcalSub = state.fuelMode === 'eaten'
-    ? ('/ ' + TARGETS.kcal + ' kcal · ' + vf.count + ' 餐' + (vf.pending ? ' · ' + vf.pending + ' pending' : '') + (vf.burn ? ' · burn ~' + Math.round(vf.burn) : ''))
-    : (kcalVal > TARGETS.kcal ? '已超 +' + (kcalVal - TARGETS.kcal) + ' kcal' : '剩余预算 · 目标 ' + TARGETS.kcal);
-
-  const protDisplay = state.fuelMode === 'eaten' ? protVal : Math.max(0, TARGETS.protein - protVal);
-  const protSub = state.fuelMode === 'eaten'
-    ? (protVal >= TARGETS.protein ? '达标 +' + (protVal - TARGETS.protein) + 'g' : '/ ' + TARGETS.protein + 'g · 还差 ' + (TARGETS.protein - protVal) + 'g')
-    : (protVal >= TARGETS.protein ? '已达标 ✓' : '还需补充 · 目标 ' + TARGETS.protein + 'g');
+  const kcalVal = Math.round(vf.kcal), protVal = Math.round(vf.protein);
 
   function renderMacroBar(label, rawVal, target, unit, simAdd, isProtein) {
     const val = Math.round(rawVal);
     const pctVal = Math.min(100, (val / target) * 100);
     const pctSim = simAdd > 0 ? Math.min(100 - pctVal, (simAdd / target) * 100) : 0;
     const totalAfter = val + simAdd;
-    const barCol = isProtein
-      ? (val >= target ? '#22c55e' : '#38bdf8')
-      : (val > target * 1.1 ? '#ef4444' : val > target ? '#eab308' : '#22c55e');
+    const barCol = isProtein ? (val >= target ? '#22c55e' : '#38bdf8') : (val > target * 1.1 ? '#ef4444' : val > target ? '#eab308' : '#22c55e');
     const ghostCol = isProtein ? '#22c55e' : (totalAfter > target ? '#ef4444' : '#38bdf8');
     let rightText = state.fuelMode === 'left'
       ? (target - val >= 0 ? ('剩 ' + (target - val) + unit) : ('超 +' + (val - target) + unit))
@@ -1146,260 +876,224 @@ function renderTodayTab() {
     );
   }
 
-  const recentUnique = [];
-  const seenTitles = new Set();
-  state.data.food.slice().reverse().forEach(m => {
-    const t = mealTitle(m);
-    if (!seenTitles.has(t) && recentUnique.length < 4) {
-      seenTitles.add(t);
-      recentUnique.push({ title: t, id: m.id });
-    }
-  });
-
-  let mealListHtml = '';
-  if (!vf.meals.length) {
-    const yest = addDays(today, -1);
-    const yf = dayTotals(state.data, yest);
-    mealListHtml =
-      '<div class="card-tight text-center py-4 space-y-2">' +
+  const mealListHtml = vf.meals.length
+    ? vf.meals.map(m => {
+        const isPending = m.status === 'pending';
+        const noteOpen = !!state.expandedNotes[m.id];
+        const confirmKey = 'food:' + m.id;
+        const isConfirming = state.confirmDelete === confirmKey;
+        return (
+          '<div class="card-tight space-y-2 ' + (isPending ? 'border-dashed border-amber-500/40 bg-amber-500/5' : '') + '">' +
+            '<div class="flex items-start justify-between gap-2">' +
+              '<div class="min-w-0">' +
+                '<div class="flex items-center gap-1.5 flex-wrap">' +
+                  '<span class="text-[11px] text-slate-400 tnum">' + esc(m.time || '') + '</span>' +
+                  '<span class="text-xs font-semibold text-white break-words">' + esc(mealTitle(m)) + '</span>' +
+                  (isPending ? '<span class="pill bg-amber-500/20 text-amber-300">pending</span>' : '') +
+                '</div>' +
+                '<div class="flex items-center gap-1.5 mt-1.5 flex-wrap tnum">' +
+                  '<span class="pill bg-white/5 text-slate-200">' + Math.round(num(m.kcal)) + ' kcal</span>' +
+                  '<span class="pill bg-emerald-500/15 text-emerald-300">P ' + Math.round(num(m.protein)) + 'g</span>' +
+                  '<span class="pill bg-sky-500/10 text-sky-300">C ' + Math.round(num(m.carbs)) + 'g</span>' +
+                  '<span class="pill bg-amber-500/10 text-amber-300">F ' + Math.round(num(m.fat)) + 'g</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="flex items-center gap-1 shrink-0">' +
+                (isPending ? '<button type="button" class="btn btn-primary py-1 px-2 text-[11px]" data-mark-eaten="' + esc(m.id) + '">Mark eaten</button>' : '') +
+                '<button type="button" class="btn btn-ghost text-[11px]" data-toggle-note="' + esc(m.id) + '">' + (noteOpen ? '收起' : '笔记') + '</button>' +
+                '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px]" data-del-col="food" data-del-id="' + esc(m.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>' +
+              '</div>' +
+            '</div>' +
+            (noteOpen ? '<div class="text-[11px] text-slate-400 bg-black/25 rounded-lg p-2.5 leading-relaxed whitespace-pre-wrap break-words">' + esc(m.items) + '</div>' : '') +
+          '</div>'
+        );
+      }).join('')
+    : '<div class="card-tight text-center py-4 space-y-2">' +
         '<div class="text-xs text-slate-400">No meals on ' + esc(vd) + '.</div>' +
-        (isToday && yf.count > 0
-          ? '<button type="button" class="btn btn-sky text-xs" data-jump-date="' + esc(yest) + '">查看昨天（' + Math.round(yf.kcal) + ' kcal · P ' + Math.round(yf.protein) + 'g）›</button>'
-          : (isToday ? '<button type="button" class="btn btn-sky text-xs" data-jump-date="' + esc(yest) + '">查看昨天 ›</button>' : '')) +
+        (isToday ? '<button type="button" class="btn btn-sky text-xs" data-jump-date="' + esc(addDays(today, -1)) + '">查看昨天 ›</button>' : '') +
       '</div>';
-  } else {
-    mealListHtml = vf.meals.map(m => {
-      const isPending = m.status === 'pending';
-      const isLocal = !SEED_IDS.food.has(m.id) && !state.syncedIds.food.has(m.id) && !isCloudConfigured();
-      const noteOpen = !!state.expandedNotes[m.id];
-      const confirmKey = 'food:' + m.id;
-      const isConfirming = state.confirmDelete === confirmKey;
-      return (
-        '<div class="card-tight space-y-2 ' + (isPending ? 'border-dashed border-amber-500/40 bg-amber-500/5' : '') + '">' +
-          '<div class="flex items-start justify-between gap-2">' +
-            '<div class="min-w-0">' +
-              '<div class="flex items-center gap-1.5 flex-wrap">' +
-                '<span class="text-[11px] text-slate-400 tnum">' + esc(m.time || '') + '</span>' +
-                '<span class="text-xs font-semibold text-white break-words">' + esc(mealTitle(m)) + '</span>' +
-                (isPending ? '<span class="pill bg-amber-500/20 text-amber-300">pending</span>' : '') +
-                (isLocal ? '<span class="pill bg-sky-500/20 text-sky-300">local</span>' : '') +
-              '</div>' +
-              '<div class="flex items-center gap-1.5 mt-1.5 flex-wrap tnum">' +
-                '<span class="pill bg-white/5 text-slate-200">' + Math.round(num(m.kcal)) + ' kcal</span>' +
-                '<span class="pill bg-emerald-500/15 text-emerald-300">P ' + Math.round(num(m.protein)) + 'g</span>' +
-                '<span class="pill bg-sky-500/10 text-sky-300">C ' + Math.round(num(m.carbs)) + 'g</span>' +
-                '<span class="pill bg-amber-500/10 text-amber-300">F ' + Math.round(num(m.fat)) + 'g</span>' +
-              '</div>' +
-            '</div>' +
-            '<div class="flex items-center gap-1 shrink-0">' +
-              (isPending ? '<button type="button" class="btn btn-primary py-1 px-2 text-[11px]" data-mark-eaten="' + esc(m.id) + '">Mark eaten</button>' : '') +
-              '<button type="button" class="btn btn-ghost text-[11px]" data-toggle-note="' + esc(m.id) + '">' + (noteOpen ? '收起' : '笔记') + '</button>' +
-              ((isLocal || isCloudConfigured())
-                ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px]" data-del-col="food" data-del-id="' + esc(m.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
-                : '<span class="text-[10px] text-slate-600 px-1" title="SEED 记录由薄肌酱维护">SEED</span>') +
-            '</div>' +
-          '</div>' +
-          (noteOpen ? '<div class="text-[11px] text-slate-400 bg-black/25 rounded-lg p-2.5 leading-relaxed whitespace-pre-wrap break-words">' + esc(m.items) + '</div>' : '') +
-        '</div>'
-      );
-    }).join('');
-  }
 
-  const repoReady = !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
-  const setupBanner = (!repoReady && state.data.sleep.length === 0 && state.data.food.length === 0)
-    ? '<section class="card border-sky-400/35 bg-sky-500/10 flex items-center justify-between gap-2">' +
-        '<div class="text-xs text-sky-200 leading-relaxed">当前为零隐私空壳版。填入你的 GitHub 私有仓库配置即可拉取全部个人数据。</div>' +
-        '<button type="button" class="btn btn-primary shrink-0" data-nav-jump="body">去连接 ›</button>' +
-      '</section>'
-    : '';
   return (
     setupBanner +
+
+    // 1. FULL HERO + 3-FACTOR RECOVERY
     '<section class="card space-y-3">' +
       '<div class="flex items-center justify-between">' +
         '<div class="flex items-center gap-2">' +
-          '<span class="text-sm font-bold tracking-tight text-white">Recovery</span>' +
-          '<span class="pill" style="background:' + col.stroke + '22;color:' + col.stroke + ';border:1px solid ' + col.stroke + '44;">' + esc(col.label) + ' at wake</span>' +
+          '<span class="text-sm font-bold text-white">Recovery</span>' +
+          '<span class="pill" style="background:' + col.stroke + '22;color:' + col.stroke + ';border:1px solid ' + col.stroke + '44;">' + esc(col.label) + ' · 3-factor</span>' +
         '</div>' +
-        '<button type="button" class="text-[11px] text-sky-400 hover:underline" data-action="toggle-rec-info">' + (state.showRecoveryInfo ? '收起说明' : '怎么算的？') + '</button>' +
+        '<button type="button" class="text-[11px] text-sky-400" data-action="toggle-rec-info">' + (state.showRecoveryInfo ? '收起拆解' : '3因子拆解 ›') + '</button>' +
       '</div>' +
 
       '<div class="flex items-center gap-4">' +
-        '<button type="button" class="relative w-[100px] h-[100px] shrink-0 cursor-pointer bg-transparent border-0 p-0" data-action="toggle-rec-info">' +
+        '<button type="button" class="relative w-[100px] h-[100px] shrink-0 bg-transparent border-0 p-0 cursor-pointer" data-action="toggle-rec-info">' +
           '<svg viewBox="0 0 100 100" class="w-full h-full -rotate-90">' +
             '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="rgba(255,255,255,0.08)" stroke-width="8" />' +
             '<circle cx="50" cy="50" r="' + r + '" fill="none" stroke="' + col.stroke + '" stroke-width="8" stroke-linecap="round" stroke-dasharray="' + circ.toFixed(1) + '" stroke-dashoffset="' + dashOffset.toFixed(1) + '" />' +
           '</svg>' +
           '<div class="absolute inset-0 flex flex-col items-center justify-center tnum">' +
-            '<span class="text-2xl font-extrabold text-white">' + recovery + '%</span>' +
+            '<span class="text-2xl font-extrabold text-white">' + rec.composite + '%</span>' +
             '<span class="text-[10px] text-slate-400">at wake</span>' +
           '</div>' +
         '</button>' +
-
         '<div class="flex-1 min-w-0 space-y-2">' +
-          '<button type="button" class="w-full text-left card-tight hover:border-sky-400/40 transition flex items-center justify-between" data-nav-jump="sleep">' +
-            '<div>' +
-              '<div class="text-[10px] text-slate-400 uppercase tracking-wider">Last sleep</div>' +
-              '<div class="text-xs font-bold text-white tnum">' + esc(lastDur) + ' <span class="font-normal text-slate-400">(' + esc(lastRange) + ')</span></div>' +
-            '</div>' +
+          '<button type="button" class="w-full text-left card-tight flex items-center justify-between" data-nav-jump="sleep">' +
+            '<div><div class="text-[10px] text-slate-400 uppercase">Last sleep</div><div class="text-xs font-bold text-white tnum">' + esc(lastDur) + ' <span class="font-normal text-slate-400">(' + esc(lastRange) + ')</span></div></div>' +
             '<span class="text-slate-500 text-xs">›</span>' +
           '</button>' +
-          '<button type="button" class="w-full text-left card-tight hover:border-sky-400/40 transition flex items-center justify-between" data-nav-jump="sleep">' +
-            '<div>' +
-              '<div class="text-[10px] text-slate-400 uppercase tracking-wider">Awake since</div>' +
-              '<div class="text-xs font-bold text-white tnum">up ' + esc(awakeStr) + ' <span class="font-normal text-slate-400">· ' + esc(lastWakeLabel) + '</span></div>' +
-            '</div>' +
+          '<button type="button" class="w-full text-left card-tight flex items-center justify-between" data-nav-jump="sleep">' +
+            '<div><div class="text-[10px] text-slate-400 uppercase">Awake since</div><div class="text-xs font-bold text-white tnum">up ' + esc(awakeStr) + ' <span class="font-normal text-slate-400">· ' + esc(lastWakeLabel) + '</span></div></div>' +
             '<span class="text-slate-500 text-xs">›</span>' +
           '</button>' +
         '</div>' +
       '</div>' +
 
       (state.showRecoveryInfo
-        ? '<div class="text-[11px] text-slate-300 bg-sky-500/10 border border-sky-400/25 rounded-xl p-2.5 leading-relaxed">' +
-            'Process S（Daan, Beersma &amp; Borbély 1984）递推模型。圆环百分比锚定在<strong>上次醒来那一刻</strong>（' + esc(lastWakeLabel) + '），不是此刻剩余电量。Not a Whoop-style HRV score.' +
+        ? '<div class="card-tight space-y-2 text-[11px]">' +
+            '<div class="text-slate-400">综合恢复 = 时长压力 55% + 昼夜节律 25% + 7日睡眠债 20%' + (rec.recentAlc ? ' <span class="text-red-300">(-8% 饮酒修正)</span>' : '') + '</div>' +
+            '<div><div class="flex justify-between mb-0.5"><span class="text-slate-300">时长压力 (原 Process S)</span><span class="tnum font-bold text-emerald-400">' + rec.processSPct + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + rec.processSPct + '%;background:#22c55e;"></div></div></div>' +
+            '<div><div class="flex justify-between mb-0.5"><span class="text-slate-300">昼夜节律与规律度</span><span class="tnum font-bold text-sky-400">' + rec.circadianPct + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + rec.circadianPct + '%;background:#38bdf8;"></div></div></div>' +
+            '<div><div class="flex justify-between mb-0.5"><span class="text-slate-300">7日睡眠债余额</span><span class="tnum font-bold text-purple-400">' + rec.debtPct + '%</span></div><div class="bar-track"><div class="bar-fill" style="width:' + rec.debtPct + '%;background:#a78bfa;"></div></div></div>' +
+            '<div class="text-[10px] text-slate-500">Not a Whoop-style HRV score. 基于睡眠节律估算。</div>' +
           '</div>'
         : '') +
 
       '<div class="grid grid-cols-3 gap-2">' +
-        '<button type="button" class="card-tight text-left hover:border-sky-400/40 transition" data-nav-jump="sleep">' +
-          '<div class="text-[10px] text-slate-400">Sleep 24h</div>' +
-          '<div class="text-sm font-bold text-white tnum mt-0.5">' + esc(fmtDur(sleep24)) + '</div>' +
-        '</button>' +
-        '<button type="button" class="card-tight text-left hover:border-sky-400/40 transition" data-nav-jump="sleep">' +
-          '<div class="text-[10px] text-slate-400">7d avg</div>' +
-          '<div class="text-sm font-bold text-white tnum mt-0.5">' + (avg7d ? esc(fmtDur(avg7d)) : '—') + '</div>' +
-        '</button>' +
-        '<button type="button" class="card-tight text-left hover:border-sky-400/40 transition" data-nav-jump="train">' +
-          '<div class="text-[10px] text-slate-400">Strain (today)</div>' +
-          '<div class="text-sm font-bold tnum mt-0.5 ' + strain.tone + '">' + esc(strain.label) + ' <span class="text-[10px] text-slate-500">' + Math.round(todayTot.burn) + '</span></div>' +
-        '</button>' +
+        '<button type="button" class="card-tight text-left" data-nav-jump="sleep"><div class="text-[10px] text-slate-400">Sleep 24h</div><div class="text-sm font-bold text-white tnum mt-0.5">' + esc(fmtDur(rec.sleep24)) + '</div></button>' +
+        '<button type="button" class="card-tight text-left" data-nav-jump="sleep"><div class="text-[10px] text-slate-400">7d avg</div><div class="text-sm font-bold text-white tnum mt-0.5">' + (rec.avg7d ? esc(fmtDur(rec.avg7d)) : '—') + '</div></button>' +
+        '<button type="button" class="card-tight text-left" data-nav-jump="train"><div class="text-[10px] text-slate-400">Strain (today)</div><div class="text-sm font-bold tnum mt-0.5 ' + strain.tone + '">' + esc(strain.label) + ' <span class="text-[10px] text-slate-500">' + Math.round(todayTot.burn) + '</span></div></button>' +
       '</div>' +
-      (overlapNote ? '<div class="text-[11px] text-slate-400 text-center">' + esc(overlapNote) + '</div>' : '') +
-      '<div class="text-xs text-slate-300 bg-white/[0.03] border border-white/[0.06] rounded-xl px-3 py-2 leading-relaxed">' + coach + '</div>' +
     '</section>' +
 
-    // 7-DAY PULSE STRIP
+    // 2. OFF-TRACK RADAR (Auto-detects alcohol/junk from food + 1-tap buttons)
+    '<section class="card space-y-2.5 ' + (isAlert24h ? 'border-red-500/40 bg-gradient-to-br from-red-950/30 via-[#12161e] to-[#12161e]' : '') + '">' +
+      '<div class="flex items-center justify-between gap-2">' +
+        '<div class="flex items-center gap-2">' +
+          '<span class="text-sm font-bold text-white">Off-Track · 破戒雷达</span>' +
+          (isAlert24h
+            ? '<span class="pill bg-red-500/20 text-red-300 border border-red-400/40">⚠️ 24h 内触发</span>'
+            : '<span class="pill bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Clean Streak ✓</span>') +
+        '</div>' +
+        '<span class="text-[11px] text-slate-400 tnum">近7天 <strong class="' + (recentHabits.length ? 'text-amber-300' : 'text-emerald-400') + '">' + recentHabits.length + ' 次</strong></span>' +
+      '</div>' +
+
+      '<div class="grid grid-cols-3 gap-1.5">' +
+        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'alcohol' ? 'btn-danger' : '') + '" data-log-habit="alcohol">🥃 喝酒</button>' +
+        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'junk' ? 'btn-amber' : '') + '" data-log-habit="junk">🍟 炸物/零食</button>' +
+        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'latenight' ? 'btn-sky' : '') + '" data-log-habit="latenight">🌙 深夜重餐</button>' +
+      '</div>' +
+
+      (recentHabits.length
+        ? '<div class="space-y-1.5">' +
+            recentHabits.slice(0, 3).map(h => {
+              const m = OFFTRACK_META[h.type] || OFFTRACK_META.junk;
+              return (
+                '<div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-black/25 border border-white/[0.06] gap-2">' +
+                  '<button type="button" class="flex-1 text-left flex items-center gap-2 min-w-0 bg-transparent border-0 p-0 cursor-pointer" data-inspect-habit="' + esc(h.type) + '">' +
+                    '<span>' + m.icon + '</span>' +
+                    '<div class="min-w-0"><div class="text-xs font-semibold text-white truncate">' + esc(h.note) + '</div><div class="text-[10px] text-slate-400 tnum">' + esc(h.date.slice(5) + ' ' + h.time) + '</div></div>' +
+                  '</button>' +
+                  '<div class="flex items-center gap-1 shrink-0">' +
+                    '<span class="pill border ' + m.badgeCls + '">' + esc(m.label) + '</span>' +
+                    (h.manual ? '<button type="button" class="btn btn-ghost text-[10px] px-1" data-del-col="habits" data-del-id="' + esc(h.id) + '">×</button>' : '') +
+                  '</div>' +
+                '</div>'
+              );
+            }).join('') +
+          '</div>'
+        : '<div class="text-xs text-emerald-300/80 bg-emerald-500/10 rounded-xl px-3 py-2">近 7 天零破戒，保持得非常稳。</div>') +
+
+      '<div class="card-tight border-amber-400/25 bg-amber-500/[0.05] text-[11px] leading-relaxed space-y-1">' +
+        '<div class="font-bold text-amber-300">' + activeMeta.icon + ' 为什么要注意「' + activeMeta.label + '」？</div>' +
+        '<div class="text-slate-300">' + activeMeta.why + '</div>' +
+        '<div class="text-sky-300"><strong>今日补救：</strong>' + activeMeta.reset + '</div>' +
+      '</div>' +
+    '</section>' +
+
+    // 3. INTERACTIVE FASTING (Start Eating / Finish Meal buttons)
+    '<section class="card space-y-2.5">' +
+      '<div class="flex items-center justify-between">' +
+        '<div class="flex items-center gap-2">' +
+          '<span class="text-sm font-bold text-white">Fasting · 断食节奏</span>' +
+          (isEating
+            ? '<span class="pill bg-amber-500/20 text-amber-300 border border-amber-400/30">进食窗中</span>'
+            : (fs ? '<span class="pill" style="background:' + curStage.color + '22;color:' + curStage.color + ';">' + esc(curStage.label) + '</span>' : '')) +
+        '</div>' +
+        '<button type="button" class="text-[11px] text-sky-400" data-action="toggle-fast-guide">' + (state.showFastGuide ? '收起指南' : '怎么吃最营养？') + '</button>' +
+      '</div>' +
+
+      '<div class="tnum">' +
+        (isEating
+          ? '<div class="text-2xl font-extrabold text-amber-300">进食中</div><div class="text-[11px] text-slate-400 mt-0.5">已开餐 ' + esc(fmtDur(fs.eatElapsedMins)) + ' · 吃完点右侧按钮精准开始断食</div>'
+          : (fs
+              ? '<div class="text-2xl font-extrabold text-white">' + esc(fmtDur(fastMins)) + '</div><div class="text-[11px] text-slate-400 mt-0.5">' +
+                  (toAutoMins > 0 ? '再坚持 <strong class="text-emerald-400">' + esc(fmtDur(toAutoMins)) + '</strong> 进入 16h 估算自噬窗' : '已进入 <strong class="text-emerald-400">16h+ 估算自噬窗</strong>') +
+                '</div>'
+              : '<div class="text-xs text-slate-400">点下方「结束用餐」或记一顿饭后自动开始计时。</div>')) +
+      '</div>' +
+
+      '<div class="space-y-1.5">' +
+        '<div class="relative h-3 rounded-full bg-white/[0.06] overflow-hidden flex">' +
+          '<div style="width:20%;background:rgba(100,116,139,0.28);border-right:1px solid #090b0f;"></div>' +
+          '<div style="width:40%;background:rgba(56,189,248,0.22);border-right:1px solid #090b0f;"></div>' +
+          '<div style="width:20%;background:rgba(167,139,250,0.25);border-right:1px solid #090b0f;"></div>' +
+          '<div style="width:20%;background:rgba(34,197,94,0.28);"></div>' +
+          (!isEating && fs ? '<div class="absolute top-0 bottom-0 left-0 rounded-full" style="width:' + fastPct + '%;background:' + curStage.color + ';opacity:0.9;"></div>' : '') +
+        '</div>' +
+        '<div class="grid grid-cols-4 gap-1">' +
+          FAST_MILESTONES.map(m => (
+            '<button type="button" class="rounded-lg py-1 px-1 text-center border cursor-pointer ' +
+              (!isEating && activeStage.id === m.id ? 'bg-white/10 border-sky-400/45 text-white' : 'bg-transparent border-transparent text-slate-400') +
+              '" data-fast-pick="' + m.id + '">' +
+              '<div class="text-[10px] font-bold tnum" style="color:' + m.color + '">' + m.range + '</div>' +
+              '<div class="text-[10px]">' + m.label + '</div>' +
+            '</button>'
+          )).join('') +
+        '</div>' +
+      '</div>' +
+
+      '<div class="grid grid-cols-2 gap-2">' +
+        '<button type="button" class="btn ' + (isEating ? 'opacity-45' : 'btn-amber') + '" data-action="start-eating">🍽 开始进食</button>' +
+        '<button type="button" class="btn ' + (isEating ? 'btn-primary' : 'btn-sky') + '" data-action="finish-eating">⏱ 结束用餐（记断食）</button>' +
+      '</div>' +
+
+      (!isEating && fs ? '<div class="text-[10px] text-slate-400">' + esc(activeStage.range + ' ' + activeStage.label) + '：' + esc(activeStage.desc) + '</div>' : '') +
+
+      (state.showFastGuide
+        ? '<div class="card-tight border-emerald-400/25 bg-emerald-500/[0.06] space-y-1 text-[11px] text-slate-300 leading-relaxed">' +
+            '<div class="font-bold text-emerald-300">你的营养断食底线（不减重、保肌肉）</div>' +
+            '<div>• 断食窗：只喝水 / 淡盐水 / 无糖黑咖 / 清茶。</div>' +
+            '<div>• 开餐首顿：优先 35–45g 瘦蛋白 + 蔬菜 + 适中主食，今日还需 <strong class="text-white">' + Math.max(0, TARGETS.kcal - Math.round(todayTot.kcal)) + ' kcal</strong> / 蛋白 <strong class="text-emerald-300">' + Math.max(0, TARGETS.protein - Math.round(todayTot.protein)) + 'g</strong>。</div>' +
+          '</div>'
+        : '') +
+    '</section>' +
+
+    // 4. 7-DAY PULSE STRIP
     '<section class="card space-y-2.5">' +
       '<div class="flex items-center justify-between">' +
         '<div class="text-xs font-bold text-white">7-Day Pulse · 点击跳日</div>' +
-        '<div class="text-[11px] text-slate-400 tnum">蛋白达标 <strong class="text-emerald-400">' + protHitDays + '/7</strong> · 睡≥7h <strong class="text-sky-400">' + sleepHitDays + '/7</strong></div>' +
+        '<div class="text-[10px] text-slate-400">蓝=睡≥7h · 绿=蛋白 · 红=超标/破戒</div>' +
       '</div>' +
       '<div class="grid grid-cols-7 gap-1.5">' +
-        pulseDays.map(item => {
-          const isSel = item.d === vd;
-          return (
-            '<button type="button" class="pulse-day ' + (isSel ? 'selected' : '') + '" data-jump-date="' + esc(item.d) + '">' +
-              '<span class="text-[10px] text-slate-400">' + weekdayShort(item.d) + '</span>' +
-              '<span class="text-xs font-bold tnum ' + (isSel ? 'text-sky-300' : 'text-slate-200') + '">' + item.d.slice(8) + '</span>' +
-              '<div class="flex items-center gap-0.5 mt-0.5">' +
-                '<span class="w-1.5 h-1.5 rounded-full ' + (item.sleepOk ? 'bg-sky-400' : item.hasSleep ? 'bg-sky-400/35' : 'bg-slate-700') + '"></span>' +
-                '<span class="w-1.5 h-1.5 rounded-full ' + (item.protOk ? 'bg-emerald-400' : item.hasFuel ? 'bg-amber-400/50' : 'bg-slate-700') + '"></span>' +
-                '<span class="w-1.5 h-1.5 rounded-full ' + (item.kcalOver ? 'bg-red-400' : item.kcalOk ? 'bg-emerald-400/70' : 'bg-slate-700') + '"></span>' +
-              '</div>' +
-            '</button>'
-          );
-        }).join('') +
-      '</div>' +
-      '<div class="flex items-center justify-between text-[10px] text-slate-500 pt-0.5">' +
-        '<div class="flex items-center gap-2.5">' +
-          '<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-sky-400"></span>睡≥7h</span>' +
-          '<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>P≥120g</span>' +
-          '<span class="inline-flex items-center gap-1"><span class="w-1.5 h-1.5 rounded-full bg-red-400"></span>热量超</span>' +
-        '</div>' +
-        (!isToday ? '<button type="button" class="text-sky-400 font-semibold" data-jump-date="' + esc(today) + '">回今天 ›</button>' : '<span>当前看今天</span>') +
+        pulseDays.map(item => (
+          '<button type="button" class="pulse-day ' + (item.d === vd ? 'selected' : '') + '" data-jump-date="' + esc(item.d) + '">' +
+            '<span class="text-[10px] text-slate-400">' + weekdayShort(item.d) + '</span>' +
+            '<span class="text-xs font-bold tnum ' + (item.d === vd ? 'text-sky-300' : 'text-slate-200') + '">' + item.d.slice(8) + '</span>' +
+            '<div class="flex items-center gap-0.5 mt-0.5">' +
+              '<span class="w-1.5 h-1.5 rounded-full ' + (item.sleepOk ? 'bg-sky-400' : item.hasSleep ? 'bg-sky-400/35' : 'bg-slate-700') + '"></span>' +
+              '<span class="w-1.5 h-1.5 rounded-full ' + (item.protOk ? 'bg-emerald-400' : item.hasFuel ? 'bg-amber-400/50' : 'bg-slate-700') + '"></span>' +
+              '<span class="w-1.5 h-1.5 rounded-full ' + (item.hasOff || item.kcalOver ? 'bg-red-400' : item.hasFuel ? 'bg-emerald-400/60' : 'bg-slate-700') + '"></span>' +
+            '</div>' +
+          '</button>'
+        )).join('') +
       '</div>' +
     '</section>' +
 
-    // FASTING WINDOW (Auto from last eaten meal, interactive stage explorer)
-    (function () {
-      const fs = computeFasting(state.data);
-      const goalH = state.fastGoal || 16;
-      const eatWinH = 24 - goalH;
-      if (!fs) {
-        return (
-          '<section class="card space-y-2">' +
-            '<div class="flex items-center justify-between">' +
-              '<h2 class="text-sm font-bold text-white">Fasting · 断食节奏</h2>' +
-              '<span class="pill bg-white/5 text-slate-400">' + goalH + ':' + eatWinH + '</span>' +
-            '</div>' +
-            '<div class="text-xs text-slate-400">记录任意一笔已吃餐次后，自动按最后一顿时间开始计时（无需手动点开始）。</div>' +
-          '</section>'
-        );
-      }
-      const pct = Math.min(100, Math.round((fs.fastHours / goalH) * 100));
-      const reached = fs.fastHours >= goalH;
-      const remainFastMins = Math.max(0, Math.round(goalH * 60 - fs.fastMins));
-      const activeStage = state.selectedFastStage
-        ? (FASTING_STAGES.find(s => s.id === state.selectedFastStage) || fs.stage)
-        : fs.stage;
-      let winLine = '';
-      if (fs.firstToday) {
-        const winEndMs = fs.firstToday.ts + eatWinH * 3600000;
-        const winLeftMins = Math.round((winEndMs - Date.now()) / 60000);
-        const protLeft = Math.max(0, Math.round(TARGETS.protein - todayTot.protein));
-        if (winLeftMins > 0) {
-          winLine = '今日首餐 ' + esc(fs.firstToday.f.time) + ' · 距 ' + goalH + ':' + eatWinH + ' 停口还剩 <strong class="text-sky-300">' + esc(fmtDur(winLeftMins)) + '</strong>' + (protLeft > 0 ? '（蛋白还差 ' + protLeft + 'g）' : '（蛋白已达标 ✓）');
-        } else {
-          winLine = '今日 ' + eatWinH + 'h 进食窗已结束 · 进入空腹阶段';
-        }
-      } else {
-        winLine = reached
-          ? '已达到 <strong class="text-emerald-300">' + goalH + 'h 目标</strong> · 开吃第一顿后自动开始 ' + eatWinH + 'h 进食窗'
-          : '距 ' + goalH + 'h 目标还差 <strong class="text-sky-300">' + esc(fmtDur(remainFastMins)) + '</strong> · 断食窗仅喝水/黑咖/清茶';
-      }
-      return (
-        '<section class="card space-y-2.5">' +
-          '<div class="flex items-center justify-between gap-2">' +
-            '<div class="flex items-center gap-2">' +
-              '<h2 class="text-sm font-bold text-white">Fasting · 断食节奏</h2>' +
-              '<span class="pill" style="background:' + fs.stage.color + '22;color:' + fs.stage.color + ';border:1px solid ' + fs.stage.color + '44;">' + esc(fs.stage.label) + '</span>' +
-            '</div>' +
-            '<div class="inline-flex bg-black/30 p-0.5 rounded-lg border border-white/10 text-[10px]">' +
-              [14, 16, 18].map(h => '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (goalH === h ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-fast-goal="' + h + '">' + h + ':' + (24 - h) + '</button>').join('') +
-            '</div>' +
-          '</div>' +
-
-          '<div class="flex items-baseline justify-between gap-2">' +
-            '<div class="tnum">' +
-              '<span class="text-2xl font-extrabold text-white">' + esc(fmtDur(fs.fastMins)) + '</span>' +
-              '<span class="text-[11px] text-slate-400 ml-1.5">已空腹 / ' + goalH + 'h</span>' +
-            '</div>' +
-            '<div class="text-[11px] text-slate-400 tnum text-right">上顿 ' + esc(fs.last.f.date.slice(5) + ' ' + fs.last.f.time) + '</div>' +
-          '</div>' +
-
-          '<div class="bar-track">' +
-            '<div class="bar-fill" style="width:' + pct + '%;background:' + fs.stage.color + ';"></div>' +
-          '</div>' +
-
-          '<div class="grid grid-cols-4 gap-1">' +
-            FASTING_STAGES.map(st => {
-              const isCur = st.id === fs.stage.id;
-              const isSel = st.id === activeStage.id;
-              return (
-                '<button type="button" class="rounded-lg px-1.5 py-1.5 text-center border transition cursor-pointer ' +
-                  (isSel ? 'bg-white/10 border-sky-400/50 text-white' : 'bg-white/[0.03] border-white/[0.06] text-slate-400') +
-                  '" data-fast-stage="' + esc(st.id) + '">' +
-                  '<div class="text-[10px] font-bold tnum" style="color:' + (isCur || isSel ? st.color : '') + '">' + esc(st.range) + '</div>' +
-                  '<div class="text-[10px] truncate mt-0.5">' + esc(st.label) + '</div>' +
-                '</button>'
-              );
-            }).join('') +
-          '</div>' +
-
-          '<div class="text-[11px] text-slate-300 bg-white/[0.03] border border-white/[0.06] rounded-xl px-2.5 py-2 leading-relaxed space-y-1">' +
-            '<div>' + winLine + '</div>' +
-            '<div class="text-slate-400"><strong style="color:' + activeStage.color + '">' + esc(activeStage.range + ' ' + activeStage.label) + '：</strong>' + esc(activeStage.desc) + '</div>' +
-          '</div>' +
-        '</section>'
-      );
-    })() +
-
-    // DAILY FUEL
+    // 5. FULL DAILY FUEL + QUICK RE-LOG STAPLES
     '<section class="card space-y-3">' +
       '<div class="flex items-center justify-between gap-2">' +
-        '<div class="flex items-center gap-2">' +
-          '<h2 class="text-sm font-bold text-white">Daily fuel</h2>' +
-          fuelBadge +
-        '</div>' +
+        '<h2 class="text-sm font-bold text-white">Daily fuel</h2>' +
         '<div class="flex items-center gap-1">' +
           '<button type="button" class="btn py-1 px-2 text-xs" data-shift-date="-1">‹</button>' +
           '<span class="text-xs font-semibold text-slate-200 px-1.5 tnum">' + esc(dayLabel(vd)) + '</span>' +
@@ -1416,19 +1110,8 @@ function renderTodayTab() {
       '</div>' +
 
       '<div class="grid grid-cols-2 gap-2.5">' +
-        '<div class="card-tight">' +
-          '<div class="text-[11px] text-slate-400">' + (state.fuelMode === 'eaten' ? 'Calories' : 'Calories left') + '</div>' +
-          '<div class="text-2xl font-extrabold text-white tnum mt-0.5">' + kcalDisplay + (simKcal > 0 && state.fuelMode === 'eaten' ? '<span class="text-xs text-sky-400 font-semibold"> +' + simKcal + '</span>' : '') + '</div>' +
-          '<div class="text-[11px] text-slate-400 mt-0.5 tnum">' + esc(kcalSub) + '</div>' +
-        '</div>' +
-        '<div class="card-tight">' +
-          '<div class="flex items-center justify-between">' +
-            '<span class="text-[11px] text-slate-400">' + (state.fuelMode === 'eaten' ? 'Protein' : 'Protein left') + '</span>' +
-            (vf.count > 0 ? '<span class="pill ' + (protVal >= TARGETS.protein ? 'bg-emerald-500/15 text-emerald-300' : 'bg-amber-500/15 text-amber-300') + '">' + (protVal >= TARGETS.protein ? 'Hit' : 'Under') + '</span>' : '') +
-          '</div>' +
-          '<div class="text-2xl font-extrabold text-white tnum mt-0.5">' + protDisplay + 'g' + (state.showSim && state.fuelMode === 'eaten' ? '<span class="text-xs text-sky-400 font-semibold"> +' + state.sim.p + '</span>' : '') + '</div>' +
-          '<div class="text-[11px] text-slate-400 mt-0.5 tnum">' + esc(protSub) + '</div>' +
-        '</div>' +
+        '<div class="card-tight"><div class="text-[11px] text-slate-400">' + (state.fuelMode === 'eaten' ? 'Calories' : 'Calories left') + '</div><div class="text-2xl font-extrabold text-white tnum mt-0.5">' + (state.fuelMode === 'eaten' ? kcalVal : Math.max(0, TARGETS.kcal - kcalVal)) + '</div><div class="text-[11px] text-slate-400 tnum">/ ' + TARGETS.kcal + ' kcal · ' + vf.count + ' 餐</div></div>' +
+        '<div class="card-tight"><div class="text-[11px] text-slate-400">' + (state.fuelMode === 'eaten' ? 'Protein' : 'Protein left') + '</div><div class="text-2xl font-extrabold text-white tnum mt-0.5">' + (state.fuelMode === 'eaten' ? protVal : Math.max(0, TARGETS.protein - protVal)) + 'g</div><div class="text-[11px] text-slate-400 tnum">/ ' + TARGETS.protein + 'g</div></div>' +
       '</div>' +
 
       '<div class="space-y-2">' +
@@ -1440,15 +1123,7 @@ function renderTodayTab() {
 
       (state.showSim
         ? '<div class="card-tight border-sky-400/35 bg-sky-500/[0.06] space-y-2.5">' +
-            '<div class="flex items-center justify-between">' +
-              '<span class="text-xs font-bold text-sky-300">下顿试算器（上方进度条实时预览）</span>' +
-              '<span class="text-xs font-bold text-white tnum">+' + simKcal + ' kcal</span>' +
-            '</div>' +
-            '<div class="flex flex-wrap gap-1.5">' +
-              '<button type="button" class="pill bg-white/10 text-slate-200 cursor-pointer hover:bg-white/15" data-sim-preset="30,6,2,蛋白粉/鸡胸">+30P 瘦蛋白</button>' +
-              '<button type="button" class="pill bg-white/10 text-slate-200 cursor-pointer hover:bg-white/15" data-sim-preset="42,58,14,轻食碗">轻食碗 ~530</button>' +
-              '<button type="button" class="pill bg-white/10 text-slate-200 cursor-pointer hover:bg-white/15" data-sim-preset="45,95,38,外食套餐">外食 ~900</button>' +
-            '</div>' +
+            '<div class="flex items-center justify-between"><span class="text-xs font-bold text-sky-300">下顿试算（上方进度条实时预览）</span><span class="text-xs font-bold text-white tnum">+' + simKcal + ' kcal</span></div>' +
             '<div class="space-y-2 text-[11px]">' +
               '<div><div class="flex justify-between mb-0.5"><span class="text-emerald-300">Protein</span><span class="tnum">' + state.sim.p + 'g</span></div><input type="range" min="0" max="100" value="' + state.sim.p + '" data-sim-slider="p" /></div>' +
               '<div><div class="flex justify-between mb-0.5"><span class="text-sky-300">Carbs</span><span class="tnum">' + state.sim.c + 'g</span></div><input type="range" min="0" max="160" value="' + state.sim.c + '" data-sim-slider="c" /></div>' +
@@ -1461,23 +1136,23 @@ function renderTodayTab() {
           '</div>'
         : '') +
 
+      // Quick Re-Log Staples (No protein powder!)
+      '<div class="space-y-1.5">' +
+        '<div class="text-[10px] text-slate-400">常吃一键复记（自动写入私有仓，不用找薄肌酱）：</div>' +
+        '<div class="flex flex-wrap gap-1.5">' +
+          QUICK_STAPLES.map(q => '<button type="button" class="pill bg-white/[0.06] hover:bg-sky-500/20 text-slate-200 border border-white/10 cursor-pointer" data-quick-meal="' + esc(q.id) + '">+ ' + esc(q.label) + ' <span class="text-slate-400">' + q.kcal + '</span></button>').join('') +
+        '</div>' +
+      '</div>' +
+
       '<div class="space-y-2">' + mealListHtml + '</div>' +
 
       '<div>' +
         '<button type="button" class="btn w-full" data-action="toggle-add-meal">' + (state.showAddMeal ? '收起表单' : '+ Add meal') + '</button>' +
         (state.showAddMeal
           ? '<form id="addMealForm" class="mt-2.5 card-tight space-y-2.5">' +
-              (recentUnique.length
-                ? '<div class="space-y-1">' +
-                    '<div class="text-[10px] text-slate-400">最近常吃（一键回填）：</div>' +
-                    '<div class="flex flex-wrap gap-1.5">' +
-                      recentUnique.map(r => '<button type="button" class="pill bg-white/5 hover:bg-white/15 text-slate-300 cursor-pointer border border-white/10" data-prefill-meal="' + esc(r.id) + '">' + esc(r.title) + '</button>').join('') +
-                    '</div>' +
-                  '</div>'
-                : '') +
               '<div class="grid grid-cols-2 gap-2">' +
                 '<div><label class="text-[10px] text-slate-400">Date</label><input name="date" type="date" class="field mt-0.5" value="' + esc(vd) + '" required /></div>' +
-                '<div><label class="text-[10px] text-slate-400">Time (已预填)</label><input name="time" type="time" class="field mt-0.5" value="' + esc(nowTimeStr()) + '" required /></div>' +
+                '<div><label class="text-[10px] text-slate-400">Time</label><input name="time" type="time" class="field mt-0.5" value="' + esc(nowTimeStr()) + '" required /></div>' +
               '</div>' +
               '<div><label class="text-[10px] text-slate-400">Food</label><input name="items" type="text" class="field mt-0.5" placeholder="餐名或菜品…" required /></div>' +
               '<div class="grid grid-cols-4 gap-1.5">' +
@@ -1493,7 +1168,6 @@ function renderTodayTab() {
             '</form>'
           : '') +
       '</div>' +
-      '<div class="text-[10px] text-slate-500 leading-relaxed">Targets (high-metabolism cut): ~2500 kcal · 120g protein · 200g carbs · 75g fat. Estimates only — not medical advice.</div>' +
     '</section>'
   );
 }
@@ -1502,7 +1176,7 @@ function renderSleepTab() {
   const today = todayStr();
   const nowMs = Date.now();
   const wake = lastWake(state.data);
-  const openSleep = state.data.sleep.find(s => isOpenSleep(s));
+  const openSleep = (state.data.sleep || []).find(s => isOpenSleep(s));
   const awakeStr = wake ? awakeDuration(wake.end) : '—';
 
   const daysCount = state.sleepTimelineDays;
@@ -1512,7 +1186,7 @@ function renderSleepTab() {
     const dayStart = Date.parse(d + 'T00:00:00+08:00');
     const dayEnd = dayStart + 86400000;
     const segs = [];
-    for (const s of state.data.sleep) {
+    for (const s of (state.data.sleep || [])) {
       const st = sleepStartDate(s);
       if (!st) continue;
       const en = isOpenSleep(s) ? new Date(nowMs) : sleepEndDate(s);
@@ -1520,9 +1194,7 @@ function renderSleepTab() {
       const ovStart = Math.max(st.getTime(), dayStart);
       const ovEnd = Math.min(en.getTime(), dayEnd);
       if (ovEnd > ovStart) {
-        const leftPct = ((ovStart - dayStart) / 86400000) * 100;
-        const widthPct = Math.max(2, ((ovEnd - ovStart) / 86400000) * 100);
-        segs.push({ id: s.id, leftPct, widthPct, open: isOpenSleep(s), rec: s, durMins: Math.round((en.getTime() - st.getTime()) / 60000) });
+        segs.push({ id: s.id, leftPct: ((ovStart - dayStart) / 86400000) * 100, widthPct: Math.max(2, ((ovEnd - ovStart) / 86400000) * 100), open: isOpenSleep(s), rec: s, durMins: Math.round((en.getTime() - st.getTime()) / 60000) });
       }
     }
     rows.push({ d, segs });
@@ -1544,48 +1216,33 @@ function renderSleepTab() {
       '</div>';
   }
 
-  const sortedLog = state.data.sleep.slice().sort((a, b) => {
-    const ta = sleepStartDate(a) ? sleepStartDate(a).getTime() : 0;
-    const tb = sleepStartDate(b) ? sleepStartDate(b).getTime() : 0;
-    return tb - ta;
-  });
+  const sortedLog = (state.data.sleep || []).slice().sort((a, b) => (sleepStartDate(b) ? sleepStartDate(b).getTime() : 0) - (sleepStartDate(a) ? sleepStartDate(a).getTime() : 0));
   const cutoff7d = addDays(today, -6);
   const visibleLog = state.showAllSleepLog ? sortedLog : sortedLog.filter(s => s.date >= cutoff7d || isOpenSleep(s));
   const hiddenCount = sortedLog.length - visibleLog.length;
 
   return (
-    '<section class="card space-y-2.5">' +
-      '<div class="flex items-center justify-between gap-2">' +
-        '<div>' +
-          '<div class="text-xs font-bold text-white">' + (openSleep ? '正在睡眠中（Open）' : 'Now · 清醒中') + '</div>' +
-          '<div class="text-[11px] text-slate-400 tnum mt-0.5">' +
-            (openSleep
-              ? ('入睡 ' + esc(openSleep.date + ' ' + openSleep.start) + ' · 进行中')
-              : ('Awake since ' + (wake ? esc(fmtAwakeDay(wake.end) + ' ' + fmtAwakeShort(wake.end)) : '—') + ' · 已醒 ' + esc(awakeStr))) +
-          '</div>' +
+    '<section class="card flex items-center justify-between gap-2">' +
+      '<div>' +
+        '<div class="text-xs font-bold text-white">' + (openSleep ? '正在睡眠中（Open）' : 'Now · 清醒中') + '</div>' +
+        '<div class="text-[11px] text-slate-400 tnum mt-0.5">' +
+          (openSleep ? ('入睡 ' + esc(openSleep.date + ' ' + openSleep.start) + ' · 进行中') : ('Awake since ' + (wake ? esc(fmtAwakeDay(wake.end) + ' ' + fmtAwakeShort(wake.end)) : '—') + ' · 已醒 ' + esc(awakeStr))) +
         '</div>' +
-        (openSleep
-          ? '<button type="button" class="btn btn-primary shrink-0" data-action="quick-wake">我醒了（结束）</button>'
-          : '<button type="button" class="btn btn-sky shrink-0" data-action="quick-bed">开始睡觉</button>') +
       '</div>' +
+      (openSleep
+        ? '<button type="button" class="btn btn-primary shrink-0" data-action="quick-wake">我醒了（结束）</button>'
+        : '<button type="button" class="btn btn-sky shrink-0" data-action="quick-bed">开始睡觉</button>') +
     '</section>' +
 
     '<section class="card space-y-3">' +
       '<div class="flex items-center justify-between">' +
-        '<div>' +
-          '<h2 class="text-sm font-bold text-white">24h 睡眠节律轴</h2>' +
-          '<div class="text-[11px] text-slate-400">点任意色块看详情 · 跨日自动拼接</div>' +
-        '</div>' +
+        '<div><h2 class="text-sm font-bold text-white">24h 睡眠节律轴</h2><div class="text-[11px] text-slate-400">点任意色块看详情 · 跨日自动拼接</div></div>' +
         '<div class="inline-flex bg-black/30 p-0.5 rounded-lg border border-white/10 text-[11px]">' +
           '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (daysCount === 7 ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-sleep-days="7">7d</button>' +
           '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (daysCount === 14 ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-sleep-days="14">14d</button>' +
         '</div>' +
       '</div>' +
-
-      '<div class="flex items-center text-[10px] text-slate-500 tnum pl-12 pr-1 justify-between">' +
-        '<span>00</span><span>06</span><span>12</span><span>18</span><span>24</span>' +
-      '</div>' +
-
+      '<div class="flex items-center text-[10px] text-slate-500 tnum pl-12 pr-1 justify-between"><span>00</span><span>06</span><span>12</span><span>18</span><span>24</span></div>' +
       '<div class="space-y-1.5">' +
         rows.map(row => (
           '<div class="flex items-center gap-2">' +
@@ -1597,13 +1254,12 @@ function renderSleepTab() {
               row.segs.map(seg => {
                 const isSel = selSleep && selSleep.id === seg.id;
                 const bg = seg.open ? 'bg-amber-400/80' : (seg.durMins >= 420 ? 'bg-sky-400/85' : 'bg-indigo-400/75');
-                return '<button type="button" class="absolute top-0.5 bottom-0.5 rounded ' + bg + ' ' + (isSel ? 'ring-2 ring-white' : '') + ' cursor-pointer border-0" style="left:' + seg.leftPct.toFixed(1) + '%;width:' + seg.widthPct.toFixed(1) + '%;" data-select-sleep="' + esc(seg.id) + '" title="' + esc(seg.rec.start + '–' + (seg.rec.end || 'open')) + '"></button>';
+                return '<button type="button" class="absolute top-0.5 bottom-0.5 rounded ' + bg + ' ' + (isSel ? 'ring-2 ring-white' : '') + ' cursor-pointer border-0" style="left:' + seg.leftPct.toFixed(1) + '%;width:' + seg.widthPct.toFixed(1) + '%;" data-select-sleep="' + esc(seg.id) + '"></button>';
               }).join('') +
             '</div>' +
           '</div>'
         )).join('') +
       '</div>' +
-
       selDetailHtml +
     '</section>' +
 
@@ -1612,7 +1268,6 @@ function renderSleepTab() {
         '<h2 class="text-sm font-bold text-white">Sleep log（共 ' + sortedLog.length + ' 条）</h2>' +
         '<button type="button" class="btn py-1 px-2.5 text-[11px]" data-action="toggle-add-sleep">' + (state.showAddSleep ? '收起' : '+ Add sleep') + '</button>' +
       '</div>' +
-
       (state.showAddSleep
         ? '<form id="addSleepForm" class="card-tight space-y-2">' +
             '<div class="grid grid-cols-3 gap-1.5">' +
@@ -1626,33 +1281,26 @@ function renderSleepTab() {
             '</div>' +
           '</form>'
         : '') +
-
       '<div class="space-y-1.5">' +
         visibleLog.map(s => {
           const open = isOpenSleep(s);
-          const isLocal = !SEED_IDS.sleep.has(s.id) && !state.syncedIds.sleep.has(s.id) && !isCloudConfigured();
           const confirmKey = 'sleep:' + s.id;
           const isConfirming = state.confirmDelete === confirmKey;
-          const durLabel = open ? 'in progress' : fmtDur(durationMin(s.start, s.end));
           return (
             '<div class="card-tight flex items-center justify-between gap-2">' +
               '<div class="min-w-0">' +
                 '<div class="flex items-center gap-1.5 flex-wrap">' +
                   '<span class="text-xs font-bold text-white tnum">' + esc(s.date.slice(5)) + '</span>' +
                   '<span class="text-xs text-slate-300 tnum">' + esc(s.start) + ' → ' + esc(s.end || '…') + '</span>' +
-                  '<span class="pill ' + (open ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/15 text-sky-300') + ' tnum">' + esc(durLabel) + '</span>' +
-                  (isLocal ? '<span class="pill bg-sky-500/20 text-sky-300">local</span>' : '') +
+                  '<span class="pill ' + (open ? 'bg-amber-500/20 text-amber-300' : 'bg-sky-500/15 text-sky-300') + ' tnum">' + esc(open ? 'in progress' : fmtDur(durationMin(s.start, s.end))) + '</span>' +
                 '</div>' +
                 (s.note ? '<div class="text-[11px] text-slate-400 mt-0.5 truncate">' + esc(s.note) + '</div>' : '') +
               '</div>' +
-              ((isLocal || isCloudConfigured())
-                ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="sleep" data-del-id="' + esc(s.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
-                : '<span class="text-[10px] text-slate-600 shrink-0">SEED</span>') +
+              '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="sleep" data-del-id="' + esc(s.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>' +
             '</div>'
           );
         }).join('') +
       '</div>' +
-
       (hiddenCount > 0 || state.showAllSleepLog
         ? '<button type="button" class="btn w-full text-xs" data-action="toggle-all-sleep">' + (state.showAllSleepLog ? '只看近 7 天' : '展开全部历史（还有 ' + hiddenCount + ' 条）') + '</button>'
         : '') +
@@ -1661,7 +1309,28 @@ function renderSleepTab() {
 }
 
 function renderTrainTab() {
-  const plan = WORKOUT_PLAN[state.workoutDay];
+  const rec = computeThreeFactorRecovery(state.data);
+  const lightDay = rec.recentAlc || rec.composite < 67;
+  const recPush = lightDay ? 50 : 100;
+  const recPlank = lightDay ? '2×60s' : '2×90s';
+  const recSquat = lightDay ? 40 : 60;
+  const pm = PUSHUP_MODES[state.pushupMode];
+  const pushPct = Math.min(100, Math.round((state.pushupCount / state.pushupTarget) * 100));
+  const squatPct = Math.min(100, Math.round((state.squatCount / state.squatTarget) * 100));
+  const pM = String(Math.floor(state.plankSec / 60)).padStart(2, '0');
+  const pS = String(state.plankSec % 60).padStart(2, '0');
+  let plankCue = '点开始直接走秒，目标 60–120 秒/组（不做卷腹，保护腰椎）';
+  if (state.plankRunning) {
+    if (state.plankSec < 30) plankCue = '保持呼吸均匀，臀部别翘太高，收紧核心…';
+    else if (state.plankSec < 60) plankCue = '核心已进入发力区！再稳住冲过 60 秒！';
+    else if (state.plankSec < 90) plankCue = '已过 60 秒达标线 🔥 稳住冲击 90 秒！';
+    else plankCue = '超神区间（90s+）🔥 随时可点「完成这组」';
+  }
+  const tM = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
+  const tS = String(state.timerSec % 60).padStart(2, '0');
+  const totalPlankSec = state.plankSets.reduce((a, b) => a + b, 0);
+  const estBurn = Math.round(state.pushupCount * 0.45 + state.squatCount * 0.35 + totalPlankSec * 0.08);
+
   const vd = state.viewDate;
   const isToday = vd === todayStr();
   const acts = dayActivities(state.data, vd);
@@ -1669,73 +1338,77 @@ function renderTrainTab() {
   for (const a of acts) { burn += estimateBurn(a); mins += num(a.minutes); }
   const strain = strainLabel(burn, acts.length);
 
-  let totalSets = 0, doneSets = 0;
-  plan.exercises.forEach(ex => {
-    totalSets += ex.sets;
-    for (let i = 0; i < ex.sets; i++) {
-      if (state.workoutSets[ex.id + '-' + i]) doneSets++;
-    }
-  });
-
-  const timerMin = String(Math.floor(state.timerSec / 60)).padStart(2, '0');
-  const timerSecRem = String(state.timerSec % 60).padStart(2, '0');
-
   return (
-    '<section class="card space-y-3">' +
-      '<div class="flex items-center justify-between gap-2">' +
-        '<div>' +
-          '<h2 class="text-sm font-bold text-white">Training · home · 4×/week</h2>' +
-          '<div class="text-[11px] text-slate-400">Consistency &gt; intensity · 隔天或 一三五六</div>' +
-        '</div>' +
-        '<div class="inline-flex bg-black/30 p-0.5 rounded-lg border border-white/10 text-[11px]">' +
-          '<button type="button" class="px-2.5 py-1 rounded font-semibold ' + (state.workoutDay === 'A' ? 'bg-emerald-500/25 text-emerald-300' : 'text-slate-400') + '" data-workout-day="A">Day A</button>' +
-          '<button type="button" class="px-2.5 py-1 rounded font-semibold ' + (state.workoutDay === 'B' ? 'bg-emerald-500/25 text-emerald-300' : 'text-slate-400') + '" data-workout-day="B">Day B</button>' +
-        '</div>' +
+    // SMART PT COACHING BRIEF
+    '<section class="card space-y-2 ' + (lightDay ? 'border-amber-400/35 bg-amber-500/[0.05]' : 'border-emerald-400/30 bg-emerald-500/[0.05]') + '">' +
+      '<div class="flex items-center justify-between">' +
+        '<div class="text-xs font-bold text-white">🧠 今日私教建议</div>' +
+        '<span class="pill ' + (lightDay ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300') + '">' + (lightDay ? '减量保节奏' : '状态满血') + '</span>' +
       '</div>' +
-
-      '<div class="flex items-center justify-between text-xs bg-white/[0.03] rounded-xl px-3 py-2 border border-white/[0.06]">' +
-        '<div><strong class="text-white">' + esc(plan.title) + '</strong> <span class="text-slate-400 text-[11px]">· ' + esc(plan.subtitle) + '</span></div>' +
-        '<span class="pill bg-emerald-500/15 text-emerald-300 tnum">' + doneSets + '/' + totalSets + ' 组</span>' +
-      '</div>' +
-
-      '<div class="space-y-2">' +
-        plan.exercises.map(ex => {
-          let dots = '';
-          for (let i = 0; i < ex.sets; i++) {
-            const key = ex.id + '-' + i;
-            const done = !!state.workoutSets[key];
-            dots += '<button type="button" class="set-dot ' + (done ? 'done' : '') + '" data-toggle-set="' + esc(key) + '" aria-label="Set ' + (i + 1) + '">' + (done ? '✓' : '') + '</button>';
-          }
-          return (
-            '<div class="card-tight flex items-center justify-between gap-2">' +
-              '<div class="min-w-0">' +
-                '<div class="text-xs font-semibold text-white">' + esc(ex.name) + '</div>' +
-                '<div class="text-[11px] text-slate-400">' + ex.sets + ' 组 · ' + esc(ex.rep) + '</div>' +
-              '</div>' +
-              '<div class="flex items-center gap-1.5 shrink-0">' + dots + '</div>' +
-            '</div>'
-          );
-        }).join('') +
-      '</div>' +
-
-      '<div class="card-tight border-sky-400/25 bg-sky-500/[0.05] flex items-center justify-between gap-2">' +
-        '<div>' +
-          '<div class="text-[10px] text-slate-400">组间休息倒计时</div>' +
-          '<div class="text-lg font-extrabold tnum ' + (state.timerSec > 0 ? 'text-sky-300' : 'text-slate-400') + '">' + timerMin + ':' + timerSecRem + '</div>' +
-        '</div>' +
-        '<div class="flex items-center gap-1.5">' +
-          '<button type="button" class="btn py-1 px-2 text-[11px]" data-timer-start="60">60s</button>' +
-          '<button type="button" class="btn py-1 px-2 text-[11px]" data-timer-start="90">90s</button>' +
-          (state.timerSec > 0 ? '<button type="button" class="btn btn-ghost py-1 px-2 text-[11px]" data-timer-stop="1">重置</button>' : '') +
-        '</div>' +
-      '</div>' +
-
-      '<div class="flex items-center gap-2">' +
-        '<button type="button" class="btn btn-primary flex-1" data-action="finish-workout">完成并记入 Activity</button>' +
-        (doneSets > 0 ? '<button type="button" class="btn text-xs" data-action="reset-workout">清零</button>' : '') +
+      '<div class="text-[11px] text-slate-300 leading-relaxed">' +
+        (lightDay
+          ? '检测到 24h 内有饮酒或恢复偏低，今天不硬冲力竭：建议 <strong>俯卧撑 ' + recPush + ' 次 · Plank ' + recPlank + ' · 自重深蹲 ' + recSquat + ' 次</strong>，出汗激活即可。'
+          : '今天恢复绿灯（' + rec.composite + '%），适合标准增肌塑形量：建议 <strong>俯卧撑 ' + recPush + ' 次 · Plank ' + recPlank + ' · 自重深蹲 ' + recSquat + ' 次</strong>。') +
       '</div>' +
     '</section>' +
 
+    // PUSH-UP BOARD
+    '<section class="card space-y-3">' +
+      '<div class="flex items-center justify-between">' +
+        '<div><h2 class="text-sm font-bold text-white">俯卧撑板 · Push-up Board</h2><div class="text-[11px] text-slate-400 tnum">今日累计 <strong class="text-white">' + state.pushupCount + ' / ' + state.pushupTarget + '</strong> 次</div></div>' +
+        '<div class="inline-flex bg-black/30 p-0.5 rounded-lg border border-white/10 text-[10px]">' +
+          '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (state.pushupTarget === 50 ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-push-target="50">50</button>' +
+          '<button type="button" class="px-2 py-0.5 rounded font-semibold ' + (state.pushupTarget === 100 ? 'bg-sky-500/25 text-sky-300' : 'text-slate-400') + '" data-push-target="100">100</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="grid grid-cols-3 gap-1.5">' +
+        Object.keys(PUSHUP_MODES).map(k => '<button type="button" class="btn py-1.5 text-[11px] ' + (state.pushupMode === k ? 'btn-sky' : '') + '" data-push-mode="' + k + '">' + PUSHUP_MODES[k].label + '</button>').join('') +
+      '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + pushPct + '%;background:#22c55e;"></div></div>' +
+      '<div class="grid grid-cols-3 gap-2">' +
+        '<button type="button" class="btn btn-primary text-xs" data-push-add="10">+10 次</button>' +
+        '<button type="button" class="btn btn-primary text-xs" data-push-add="20">+20 次</button>' +
+        '<button type="button" class="btn text-xs" data-push-add="-10">-10 撤销</button>' +
+      '</div>' +
+      '<div class="text-[11px] text-slate-400 bg-white/[0.03] rounded-xl px-2.5 py-2">💡 <strong>动作要点：</strong>' + esc(pm.cue) + '</div>' +
+      (state.timerSec > 0 ? '<div class="card-tight border-sky-400/35 bg-sky-500/10 flex items-center justify-between text-xs"><span class="text-sky-300 font-semibold">组间休息倒计时</span><span class="font-extrabold tnum text-white">' + tM + ':' + tS + '</span></div>' : '') +
+    '</section>' +
+
+    // LIVE PLANK STOPWATCH
+    '<section class="card space-y-3">' +
+      '<div class="flex items-center justify-between">' +
+        '<div><h2 class="text-sm font-bold text-white">Plank · 平板支撑</h2><div class="text-[11px] text-slate-400 tnum">今日已完成 <strong class="text-emerald-400">' + state.plankSets.length + ' / 2 组</strong>' + (totalPlankSec ? '（共 ' + totalPlankSec + 's）' : '') + '</div></div>' +
+        '<div class="text-2xl font-extrabold tnum ' + (state.plankRunning ? 'text-emerald-400' : 'text-white') + '">' + pM + ':' + pS + '</div>' +
+      '</div>' +
+      '<div class="text-[11px] text-slate-300 bg-white/[0.03] rounded-xl px-2.5 py-2">' + esc(plankCue) + '</div>' +
+      '<div class="grid grid-cols-2 gap-2">' +
+        (state.plankRunning
+          ? '<button type="button" class="btn btn-amber" data-action="plank-pause">⏸ 暂停</button>'
+          : '<button type="button" class="btn btn-primary" data-action="plank-start">' + (state.plankSec > 0 ? '▶ 继续撑' : '▶ 开始撑') + '</button>') +
+        '<button type="button" class="btn btn-sky" data-action="plank-finish">✓ 完成这组</button>' +
+      '</div>' +
+      (state.plankSets.length ? '<div class="flex flex-wrap gap-1.5">' + state.plankSets.map((s, idx) => '<span class="pill bg-emerald-500/15 text-emerald-300 tnum">第 ' + (idx + 1) + ' 组 · ' + s + 's</span>').join('') + '</div>' : '') +
+    '</section>' +
+
+    // BODYWEIGHT SQUATS
+    '<section class="card space-y-2.5">' +
+      '<div class="flex items-center justify-between">' +
+        '<div><h2 class="text-sm font-bold text-white">Squats · 自重深蹲</h2><div class="text-[11px] text-slate-400 tnum">今日累计 <strong class="text-white">' + state.squatCount + ' / ' + state.squatTarget + '</strong> 次</div></div>' +
+        '<div class="flex gap-1.5">' +
+          '<button type="button" class="btn btn-primary py-1.5 px-3 text-xs" data-squat-add="15">+15</button>' +
+          '<button type="button" class="btn btn-primary py-1.5 px-3 text-xs" data-squat-add="20">+20</button>' +
+        '</div>' +
+      '</div>' +
+      '<div class="bar-track"><div class="bar-fill" style="width:' + squatPct + '%;background:#38bdf8;"></div></div>' +
+      '<div class="text-[11px] text-slate-400">💡 膝盖对准脚尖，臀部往后坐到底，起身夹臀不锁死膝盖。</div>' +
+    '</section>' +
+
+    '<section class="card flex items-center justify-between gap-2">' +
+      '<div class="text-xs text-slate-300 tnum">本次估算消耗 <strong class="text-sky-300">~' + Math.max(estBurn, 0) + ' kcal</strong></div>' +
+      '<button type="button" class="btn btn-primary" data-action="save-train-session">完成并记入 Activity</button>' +
+    '</section>' +
+
+    // ACTIVITY LOG
     '<section class="card space-y-3">' +
       '<div class="flex items-center justify-between gap-2">' +
         '<h2 class="text-sm font-bold text-white">Activity</h2>' +
@@ -1745,53 +1418,42 @@ function renderTrainTab() {
           '<button type="button" class="btn py-1 px-2 text-xs ' + (isToday ? 'opacity-35 cursor-not-allowed' : '') + '" ' + (isToday ? 'disabled' : 'data-shift-date="1"') + '>›</button>' +
         '</div>' +
       '</div>' +
-
       '<div class="grid grid-cols-3 gap-2">' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">Sessions</div><div class="text-base font-bold text-white tnum">' + acts.length + '</div></div>' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">Minutes</div><div class="text-base font-bold text-white tnum">' + Math.round(mins) + 'm</div></div>' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">Est. burn</div><div class="text-base font-bold tnum ' + strain.tone + '">' + Math.round(burn) + ' <span class="text-[10px]">' + esc(strain.label) + '</span></div></div>' +
       '</div>' +
-
       '<div class="space-y-1.5">' +
         (acts.length
           ? acts.map(a => {
-              const isLocal = !SEED_IDS.activity.has(a.id) && !state.syncedIds.activity.has(a.id) && !isCloudConfigured();
               const confirmKey = 'activity:' + a.id;
               const isConfirming = state.confirmDelete === confirmKey;
               return (
                 '<div class="card-tight flex items-center justify-between gap-2">' +
                   '<div class="min-w-0">' +
-                    '<div class="flex items-center gap-1.5 flex-wrap">' +
-                      '<span class="text-[11px] text-slate-400 tnum">' + esc(a.time) + '</span>' +
-                      '<span class="text-xs font-semibold text-white">' + esc(a.items) + '</span>' +
-                      '<span class="pill bg-white/10 text-slate-300">' + esc(typeLabel(a.type)) + '</span>' +
-                      (isLocal ? '<span class="pill bg-sky-500/20 text-sky-300">local</span>' : '') +
-                    '</div>' +
+                    '<div class="flex items-center gap-1.5 flex-wrap"><span class="text-[11px] text-slate-400 tnum">' + esc(a.time) + '</span><span class="text-xs font-semibold text-white">' + esc(a.items) + '</span><span class="pill bg-white/10 text-slate-300">' + esc(typeLabel(a.type)) + '</span></div>' +
                     '<div class="text-[11px] text-slate-400 mt-0.5 tnum">' + Math.round(num(a.minutes)) + ' min' + (a.distance ? ' · ' + num(a.distance) + ' km' : '') + ' · ~' + estimateBurn(a) + ' kcal</div>' +
                   '</div>' +
-                  ((isLocal || isCloudConfigured())
-                    ? '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="activity" data-del-id="' + esc(a.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>'
-                    : '<span class="text-[10px] text-slate-600 shrink-0">SEED</span>') +
+                  '<button type="button" class="btn ' + (isConfirming ? 'btn-danger' : 'btn-ghost') + ' text-[11px] shrink-0" data-del-col="activity" data-del-id="' + esc(a.id) + '">' + (isConfirming ? 'Confirm?' : '删') + '</button>' +
                 '</div>'
               );
             }).join('')
-          : '<div class="card-tight text-center py-4 text-xs text-slate-400">No activity on ' + esc(vd) + '.</div>') +
+          : '<div class="card-tight text-center py-3 text-xs text-slate-400">No activity on ' + esc(vd) + '.</div>') +
       '</div>' +
-
       '<div>' +
         '<button type="button" class="btn w-full" data-action="toggle-add-activity">' + (state.showAddActivity ? '收起表单' : '+ Add activity') + '</button>' +
         (state.showAddActivity
           ? '<form id="addActivityForm" class="mt-2.5 card-tight space-y-2">' +
               '<div class="grid grid-cols-2 gap-2">' +
                 '<div><label class="text-[10px] text-slate-400">Date</label><input name="date" type="date" class="field mt-0.5" value="' + esc(vd) + '" required /></div>' +
-                '<div><label class="text-[10px] text-slate-400">Time (已预填)</label><input name="time" type="time" class="field mt-0.5" value="' + esc(nowTimeStr()) + '" required /></div>' +
+                '<div><label class="text-[10px] text-slate-400">Time</label><input name="time" type="time" class="field mt-0.5" value="' + esc(nowTimeStr()) + '" required /></div>' +
               '</div>' +
               '<div class="grid grid-cols-2 gap-2">' +
                 '<div><label class="text-[10px] text-slate-400">Type</label><select name="type" class="field mt-0.5"><option value="strength">Strength · 力量</option><option value="cardio">Cardio · 有氧</option><option value="walk">Walk · 走路</option><option value="mobility">Mobility · 拉伸</option><option value="other">Other</option></select></div>' +
-                '<div><label class="text-[10px] text-slate-400">What</label><input name="items" type="text" class="field mt-0.5" placeholder="共享单车 / Day A Push…" required /></div>' +
+                '<div><label class="text-[10px] text-slate-400">What</label><input name="items" type="text" class="field mt-0.5" placeholder="共享单车 / 散步…" required /></div>' +
               '</div>' +
               '<div class="grid grid-cols-3 gap-1.5">' +
-                '<div><label class="text-[10px] text-slate-400">Minutes</label><input name="minutes" type="number" class="field mt-0.5" placeholder="25" required /></div>' +
+                '<div><label class="text-[10px] text-slate-400">Minutes</label><input name="minutes" type="number" class="field mt-0.5" placeholder="20" required /></div>' +
                 '<div><label class="text-[10px] text-slate-400">Dist km</label><input name="distance" type="number" step="0.1" class="field mt-0.5" placeholder="0" /></div>' +
                 '<div><label class="text-[10px] text-slate-400">Burn (可选)</label><input name="kcal" type="number" class="field mt-0.5" placeholder="自动估算" /></div>' +
               '</div>' +
@@ -1805,23 +1467,17 @@ function renderTrainTab() {
 
 function renderBodyTab() {
   const ws = (state.data.weights || []).slice().sort((a, b) => a.date.localeCompare(b.date));
-  const latest = ws.length ? ws[ws.length - 1] : { kg: 68.9, date: '2026-12-02' };
+  const latest = ws.length ? ws[ws.length - 1] : { kg: 68.9, date: todayStr() };
   const first = ws.length ? ws[0] : latest;
   const delta = (Number(latest.kg) - Number(first.kg)).toFixed(1);
   const bmi = (Number(latest.kg) / (1.79 * 1.79)).toFixed(1);
 
-  let svgChart = '';
+  let svgChart = '<div class="text-[11px] text-slate-400 text-center py-3">再记一次体重即可自动生成折线趋势。</div>';
   if (ws.length >= 2) {
     const kgs = ws.map(x => Number(x.kg));
-    const minK = Math.min(...kgs) - 0.3;
-    const maxK = Math.max(...kgs) + 0.3;
-    const span = Math.max(0.5, maxK - minK);
+    const minK = Math.min(...kgs) - 0.3, maxK = Math.max(...kgs) + 0.3, span = Math.max(0.5, maxK - minK);
     const W = 360, H = 110, padX = 24, padY = 16;
-    const pts = ws.map((x, idx) => ({
-      cx: padX + (idx / (ws.length - 1)) * (W - padX * 2),
-      cy: padY + (1 - (Number(x.kg) - minK) / span) * (H - padY * 2),
-      x
-    }));
+    const pts = ws.map((x, idx) => ({ cx: padX + (idx / (ws.length - 1)) * (W - padX * 2), cy: padY + (1 - (Number(x.kg) - minK) / span) * (H - padY * 2), x }));
     const poly = pts.map(p => p.cx.toFixed(1) + ',' + p.cy.toFixed(1)).join(' ');
     const area = poly + ' ' + pts[pts.length - 1].cx.toFixed(1) + ',' + (H - 4) + ' ' + pts[0].cx.toFixed(1) + ',' + (H - 4);
     svgChart =
@@ -1829,85 +1485,50 @@ function renderBodyTab() {
         '<defs><linearGradient id="wGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/></linearGradient></defs>' +
         '<polygon points="' + area + '" fill="url(#wGrad)" />' +
         '<polyline points="' + poly + '" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />' +
-        pts.map(p => (
-          '<circle cx="' + p.cx.toFixed(1) + '" cy="' + p.cy.toFixed(1) + '" r="3.5" fill="#090b0f" stroke="#38bdf8" stroke-width="2" />' +
-          '<text x="' + p.cx.toFixed(1) + '" y="' + (p.cy - 8).toFixed(1) + '" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600">' + p.x.kg + '</text>' +
-          '<text x="' + p.cx.toFixed(1) + '" y="' + (H - 1) + '" text-anchor="middle" fill="#64748b" font-size="8.5">' + esc(p.x.date.slice(5)) + '</text>'
-        )).join('') +
+        pts.map(p => '<circle cx="' + p.cx.toFixed(1) + '" cy="' + p.cy.toFixed(1) + '" r="3.5" fill="#090b0f" stroke="#38bdf8" stroke-width="2" /><text x="' + p.cx.toFixed(1) + '" y="' + (p.cy - 8).toFixed(1) + '" text-anchor="middle" fill="#cbd5e1" font-size="9.5" font-weight="600">' + p.x.kg + '</text><text x="' + p.cx.toFixed(1) + '" y="' + (H - 1) + '" text-anchor="middle" fill="#64748b" font-size="8.5">' + esc(p.x.date.slice(5)) + '</text>').join('') +
       '</svg>';
-  } else {
-    svgChart = '<div class="text-[11px] text-slate-400 text-center py-3">再记一次体重即可自动生成减脂折线趋势。</div>';
   }
 
-  const local = getLocalOnlyChanges();
-  const totalLocal = countLocalChanges();
-  const repoReady = !!(state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token);
-
+  const repoReady = isCloudConfigured();
   return (
     '<section class="card space-y-3">' +
       '<div class="flex items-center justify-between">' +
-        '<div>' +
-          '<h2 class="text-sm font-bold text-white">Body · 体重趋势</h2>' +
-          '<div class="text-[11px] text-slate-400">Height 179 cm · 减脂期动态追踪</div>' +
-        '</div>' +
+        '<div><h2 class="text-sm font-bold text-white">Body · 体重趋势</h2><div class="text-[11px] text-slate-400">Height 179 cm</div></div>' +
         '<button type="button" class="btn btn-sky py-1 px-2.5 text-[11px]" data-action="toggle-add-weight">' + (state.showAddWeight ? '收起' : '+ 记体重') + '</button>' +
       '</div>' +
-
       '<div class="grid grid-cols-3 gap-2">' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">Weight</div><div class="text-base font-extrabold text-white tnum">' + latest.kg + ' <span class="text-[11px] font-normal text-slate-400">kg</span></div></div>' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">变化</div><div class="text-base font-extrabold tnum ' + (Number(delta) <= 0 ? 'text-emerald-400' : 'text-amber-400') + '">' + (Number(delta) > 0 ? '+' : '') + delta + ' kg</div></div>' +
         '<div class="card-tight"><div class="text-[10px] text-slate-400">BMI</div><div class="text-base font-extrabold text-white tnum">~' + bmi + '</div></div>' +
       '</div>' +
-
       '<div class="card-tight pt-3 pb-1">' + svgChart + '</div>' +
-
       (state.showAddWeight
         ? '<form id="addWeightForm" class="card-tight flex items-end gap-2">' +
             '<div class="flex-1"><label class="text-[10px] text-slate-400">Date</label><input name="date" type="date" class="field mt-0.5" value="' + esc(todayStr()) + '" required /></div>' +
-            '<div class="w-24"><label class="text-[10px] text-slate-400">Weight kg</label><input name="kg" type="number" step="0.1" class="field mt-0.5" placeholder="68.6" required /></div>' +
+            '<div class="w-24"><label class="text-[10px] text-slate-400">Weight kg</label><input name="kg" type="number" step="0.1" class="field mt-0.5" placeholder="68.8" required /></div>' +
             '<button type="submit" class="btn btn-primary">Save</button>' +
           '</form>'
         : '') +
     '</section>' +
 
-    // GITHUB PRIVATE REPO TWO-WAY CLOUD SYNC
     '<section class="card space-y-3">' +
       '<div>' +
         '<h2 class="text-sm font-bold text-white">GitHub 私有仓库双向自动同步</h2>' +
-        '<div class="text-[11px] text-slate-400">数据锁在你的 Private Repo（' + DATA_FILENAME + '），无 Token 绝对打不开；手机端和薄肌酱自动双向同步。</div>' +
+        '<div class="text-[11px] text-slate-400">数据锁在你的 Private Repo（' + DATA_FILENAME + '），手机端与薄肌酱自动双向同步。</div>' +
       '</div>' +
-
       '<form id="repoForm" class="card-tight space-y-2">' +
         '<div class="grid grid-cols-2 gap-2">' +
-          '<div><label class="text-[10px] text-slate-400">GitHub 用户名</label><input name="owner" type="text" class="field mt-0.5" value="' + esc(state.repoCfg.owner) + '" placeholder="你的用户名" /></div>' +
+          '<div><label class="text-[10px] text-slate-400">GitHub 用户名</label><input name="owner" type="text" class="field mt-0.5" value="' + esc(state.repoCfg.owner) + '" placeholder="dawnasty" /></div>' +
           '<div><label class="text-[10px] text-slate-400">私有仓库名</label><input name="repo" type="text" class="field mt-0.5" value="' + esc(state.repoCfg.repo || 'd-sleep-fuel-data') + '" placeholder="d-sleep-fuel-data" /></div>' +
         '</div>' +
-        '<div><label class="text-[10px] text-slate-400">Fine-grained Token（仅存本机，只开该仓库 Contents 读写）</label><input name="token" type="password" class="field mt-0.5" value="' + esc(state.repoCfg.token) + '" placeholder="github_pat_..." /></div>' +
+        '<div><label class="text-[10px] text-slate-400">Fine-grained Token（仅存本机）</label><input name="token" type="password" class="field mt-0.5" value="' + esc(state.repoCfg.token) + '" placeholder="github_pat_..." /></div>' +
         '<div class="flex items-center gap-2">' +
           '<button type="submit" class="btn btn-primary flex-1">保存并拉取数据</button>' +
           (repoReady ? '<button type="button" class="btn btn-sky" data-action="sync-now">立即双向同步</button>' : '') +
         '</div>' +
         (state.lastSyncAt ? '<div class="text-[10px] text-emerald-400 tnum">上次同步：' + esc(state.lastSyncAt) + '</div>' : '') +
       '</form>' +
-    '</section>' +
-
-    // MANUAL COPY FALLBACK (Hidden automatically once GitHub Private Repo is connected)
-    (repoReady ? '' : (
-      '<section class="card space-y-2.5">' +
-        '<div class="flex items-center justify-between">' +
-          '<div class="text-xs font-bold text-white">备用：一键复制本地新增给薄肌酱</div>' +
-          '<button type="button" class="btn ' + (totalLocal > 0 ? 'btn-sky' : 'opacity-45 cursor-not-allowed') + ' py-1 px-2.5 text-[11px]" ' + (totalLocal > 0 ? 'data-action="copy-sync"' : 'disabled') + '>复制（' + totalLocal + ' 条）</button>' +
-        '</div>' +
-        (totalLocal > 0
-          ? '<div class="text-[11px] text-slate-400 bg-black/30 rounded-xl p-2.5 space-y-1 tnum">' +
-              local.food.map(f => '<div>🍽 ' + esc(f.date + ' ' + f.time + ' · ' + mealTitle(f) + ' (' + f.kcal + 'kcal / P' + f.protein + ')') + '</div>').join('') +
-              local.sleep.map(s => '<div>🌙 ' + esc(s.date + ' ' + s.start + '→' + (s.end || 'open')) + '</div>').join('') +
-              local.activity.map(a => '<div>🏃 ' + esc(a.date + ' ' + a.time + ' · ' + a.items) + '</div>').join('') +
-              local.weights.map(w => '<div>⚖️ ' + esc(w.date + ' · ' + w.kg + ' kg') + '</div>').join('') +
-            '</div>'
-          : '<div class="text-[11px] text-slate-500">当前所有记录均已同步。</div>') +
-      '</section>'
-    ))
+    '</section>'
   );
 }
 
@@ -1915,53 +1536,25 @@ function render() {
   const root = document.getElementById('appRoot');
   if (!root) return;
   renderHeaderOnly();
-  document.querySelectorAll('.nav-btn').forEach(btn => {
-    btn.classList.toggle('active', btn.getAttribute('data-tab') === state.tab);
-  });
+  document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.toggle('active', btn.getAttribute('data-tab') === state.tab));
   if (state.tab === 'today') root.innerHTML = renderTodayTab();
   else if (state.tab === 'sleep') root.innerHTML = renderSleepTab();
   else if (state.tab === 'train') root.innerHTML = renderTrainTab();
   else if (state.tab === 'body') root.innerHTML = renderBodyTab();
-
   window.__trackerReady = true;
   const banner = document.getElementById('bootBanner');
   if (banner) banner.hidden = true;
 }
 
-function stopRestTimer() {
-  if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; }
-  state.timerSec = 0;
-}
 function startRestTimer(secs) {
-  stopRestTimer();
+  if (state.timerInterval) clearInterval(state.timerInterval);
   state.timerSec = secs;
   render();
   state.timerInterval = setInterval(() => {
     state.timerSec -= 1;
-    if (state.timerSec <= 0) {
-      stopRestTimer();
-      showToast('休息结束，开始下一组！');
-    }
+    if (state.timerSec <= 0) { clearInterval(state.timerInterval); state.timerInterval = null; showToast('休息结束，开始下一组！'); }
     if (state.tab === 'train') render();
   }, 1000);
-}
-
-function copyTextFallback(text) {
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast('已复制，直接发给薄肌酱即可')).catch(() => execCopy(text));
-  } else {
-    execCopy(text);
-  }
-}
-function execCopy(text) {
-  const ta = document.createElement('textarea');
-  ta.value = text;
-  ta.style.position = 'fixed';
-  ta.style.opacity = '0';
-  document.body.appendChild(ta);
-  ta.select();
-  try { document.execCommand('copy'); showToast('已复制，直接发给薄肌酱即可'); } catch { showToast('复制失败'); }
-  document.body.removeChild(ta);
 }
 
 document.addEventListener('click', function (e) {
@@ -1969,154 +1562,153 @@ document.addEventListener('click', function (e) {
   if (!t) return;
 
   const tab = t.getAttribute('data-tab') || t.getAttribute('data-nav-jump');
-  if (tab) {
-    state.tab = tab;
-    state.confirmDelete = null;
-    render();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    return;
-  }
+  if (tab) { state.tab = tab; state.confirmDelete = null; render(); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
   const jumpDate = t.getAttribute('data-jump-date');
   if (jumpDate) { state.viewDate = jumpDate; render(); return; }
   const shift = t.getAttribute('data-shift-date');
-  if (shift) {
-    const next = addDays(state.viewDate, Number(shift));
-    if (next <= todayStr()) { state.viewDate = next; render(); }
-    return;
-  }
-  const fGoal = t.getAttribute('data-fast-goal');
-  if (fGoal) {
-    state.fastGoal = Number(fGoal);
-    saveFastGoal(state.fastGoal);
-    showToast('断食目标已切为 ' + state.fastGoal + ':' + (24 - state.fastGoal));
-    render();
-    return;
-  }
-  const fStage = t.getAttribute('data-fast-stage');
-  if (fStage) {
-    state.selectedFastStage = fStage;
-    render();
-    return;
-  }
+  if (shift) { const next = addDays(state.viewDate, Number(shift)); if (next <= todayStr()) { state.viewDate = next; render(); } return; }
   const fMode = t.getAttribute('data-fuel-mode');
   if (fMode) { state.fuelMode = fMode; render(); return; }
-  const preset = t.getAttribute('data-sim-preset');
-  if (preset) {
-    const p = preset.split(',');
-    state.sim = { p: Number(p[0]), c: Number(p[1]), f: Number(p[2]), name: p[3] || '试算加餐' };
-    render();
-    return;
-  }
+  const fPick = t.getAttribute('data-fast-pick');
+  if (fPick) { state.selectedFastId = fPick; render(); return; }
   const markId = t.getAttribute('data-mark-eaten');
-  if (markId) {
-    const m = state.data.food.find(x => x.id === markId);
-    if (m) { m.status = 'eaten'; m._updatedAt = Date.now(); persistAndSync(); showToast('已转正计入当日合计'); render(); }
-    return;
-  }
+  if (markId) { const m = state.data.food.find(x => x.id === markId); if (m) { m.status = 'eaten'; m._updatedAt = Date.now(); persistAndSync(); showToast('已转正计入当日合计'); render(); } return; }
   const noteId = t.getAttribute('data-toggle-note');
   if (noteId) { state.expandedNotes[noteId] = !state.expandedNotes[noteId]; render(); return; }
-  const prefillId = t.getAttribute('data-prefill-meal');
-  if (prefillId) {
-    const m = state.data.food.find(x => x.id === prefillId);
-    const form = document.getElementById('addMealForm');
-    if (m && form) {
-      form.elements.items.value = mealTitle(m);
-      form.elements.kcal.value = m.kcal;
-      form.elements.protein.value = m.protein;
-      form.elements.carbs.value = m.carbs;
-      form.elements.fat.value = m.fat;
-      showToast('已回填，微调后点 Save');
+
+  const qMeal = t.getAttribute('data-quick-meal');
+  if (qMeal) {
+    const q = QUICK_STAPLES.find(x => x.id === qMeal);
+    if (q) {
+      state.data.food.push({ id: uid('f'), date: state.viewDate, time: nowTimeStr(), items: q.items, kcal: q.kcal, protein: q.protein, carbs: q.carbs, fat: q.fat, status: 'eaten', _updatedAt: Date.now() });
+      persistAndSync();
+      showToast('已复记：' + q.label + '（已同步云端）');
+      render();
     }
     return;
   }
-  const delCol = t.getAttribute('data-del-col');
-  const delId = t.getAttribute('data-del-id');
+
+  const logHabit = t.getAttribute('data-log-habit');
+  if (logHabit) {
+    state.selectedOfftrackType = logHabit;
+    const meta = OFFTRACK_META[logHabit] || OFFTRACK_META.junk;
+    state.data.habits = Array.isArray(state.data.habits) ? state.data.habits : [];
+    state.data.habits.push({ id: uid('h'), date: todayStr(), time: nowTimeStr(), type: logHabit, note: '手动标记 · ' + meta.label, _updatedAt: Date.now() });
+    persistAndSync();
+    showToast('已记入破戒雷达：' + meta.label);
+    render();
+    return;
+  }
+  const inspectHabit = t.getAttribute('data-inspect-habit');
+  if (inspectHabit) { state.selectedOfftrackType = inspectHabit; render(); return; }
+
+  const delCol = t.getAttribute('data-del-col'), delId = t.getAttribute('data-del-id');
   if (delCol && delId) {
+    if (delCol === 'habits') {
+      state.data.habits = (state.data.habits || []).filter(x => x.id !== delId);
+      persistAndSync(); showToast('已移除'); render(); return;
+    }
     const key = delCol + ':' + delId;
     if (state.confirmDelete === key) {
-      state.data[delCol] = state.data[delCol].filter(x => x.id !== delId);
+      state.data[delCol] = (state.data[delCol] || []).filter(x => x.id !== delId);
       state.confirmDelete = null;
-      persistAndSync();
-      showToast('已删除');
-      render();
+      persistAndSync(); showToast('已删除并同步'); render();
     } else {
-      state.confirmDelete = key;
-      render();
+      state.confirmDelete = key; render();
       setTimeout(() => { if (state.confirmDelete === key) { state.confirmDelete = null; render(); } }, 3000);
     }
     return;
   }
+
   const sDays = t.getAttribute('data-sleep-days');
   if (sDays) { state.sleepTimelineDays = Number(sDays); render(); return; }
   const selSleep = t.getAttribute('data-select-sleep');
   if (selSleep) { state.selectedSleepBarId = selSleep; render(); return; }
-  const wDay = t.getAttribute('data-workout-day');
-  if (wDay) { state.workoutDay = wDay; render(); return; }
-  const setKey = t.getAttribute('data-toggle-set');
-  if (setKey) {
-    const next = !state.workoutSets[setKey];
-    state.workoutSets[setKey] = next;
-    if (next) { if (!state.workoutStartedAt) state.workoutStartedAt = Date.now(); startRestTimer(60); }
+
+  const pMode = t.getAttribute('data-push-mode');
+  if (pMode) { state.pushupMode = pMode; render(); return; }
+  const pTgt = t.getAttribute('data-push-target');
+  if (pTgt) { state.pushupTarget = Number(pTgt); render(); return; }
+  const pAdd = t.getAttribute('data-push-add');
+  if (pAdd) {
+    const delta = Number(pAdd);
+    state.pushupCount = Math.max(0, state.pushupCount + delta);
+    if (delta > 0) { startRestTimer(60); showToast('+' + delta + ' 俯卧撑！60s 组间休息开始'); }
     else render();
     return;
   }
-  const tStart = t.getAttribute('data-timer-start');
-  if (tStart) { startRestTimer(Number(tStart)); return; }
-  if (t.getAttribute('data-timer-stop')) { stopRestTimer(); render(); return; }
+  const sAdd = t.getAttribute('data-squat-add');
+  if (sAdd) { state.squatCount += Number(sAdd); startRestTimer(60); showToast('+' + sAdd + ' 自重深蹲！'); return; }
 
   const action = t.getAttribute('data-action');
   if (!action) return;
   if (action === 'toggle-rec-info') { state.showRecoveryInfo = !state.showRecoveryInfo; render(); }
+  else if (action === 'toggle-fast-guide') { state.showFastGuide = !state.showFastGuide; render(); }
+  else if (action === 'start-eating') {
+    state.data.fasting = { mode: 'eating', eatWindowStartMs: Date.now(), lastMealEndMs: (state.data.fasting && state.data.fasting.lastMealEndMs) || null, _updatedAt: Date.now() };
+    persistAndSync(); showToast('已标记开始进食，吃完点「结束用餐」'); render();
+  }
+  else if (action === 'finish-eating') {
+    state.data.fasting = { mode: 'fasting', lastMealEndMs: Date.now(), eatWindowStartMs: null, _updatedAt: Date.now() };
+    state.selectedFastId = 'm1';
+    persistAndSync(); showToast('已记录结束用餐，断食计时从此刻启动！'); render();
+  }
   else if (action === 'toggle-sim') { state.showSim = !state.showSim; render(); }
   else if (action === 'save-sim-pending' || action === 'save-sim-eaten') {
     const kcal = Math.round(state.sim.p * 4 + state.sim.c * 4 + state.sim.f * 9);
     const status = action === 'save-sim-pending' ? 'pending' : 'eaten';
-    state.data.food.push({
-      id: uid('f'), date: state.viewDate, time: nowTimeStr(),
-      items: 'estimate · ' + state.sim.name, kcal, protein: state.sim.p, carbs: state.sim.c, fat: state.sim.f,
-      status, _updatedAt: Date.now()
-    });
-    state.showSim = false;
-    persistAndSync();
-    showToast(status === 'pending' ? '已存为 pending 餐' : '已计入当日饮食');
-    render();
+    state.data.food.push({ id: uid('f'), date: state.viewDate, time: nowTimeStr(), items: 'estimate · ' + state.sim.name, kcal, protein: state.sim.p, carbs: state.sim.c, fat: state.sim.f, status, _updatedAt: Date.now() });
+    state.showSim = false; persistAndSync(); showToast(status === 'pending' ? '已存为 pending 餐' : '已计入当日饮食'); render();
   }
   else if (action === 'toggle-add-meal') { state.showAddMeal = !state.showAddMeal; render(); }
   else if (action === 'toggle-add-sleep') { state.showAddSleep = !state.showAddSleep; render(); }
   else if (action === 'toggle-all-sleep') { state.showAllSleepLog = !state.showAllSleepLog; render(); }
   else if (action === 'quick-bed') {
     state.data.sleep.push({ id: uid('s'), date: todayStr(), start: nowTimeStr(), end: '', note: '快捷开始记录', _updatedAt: Date.now() });
-    persistAndSync();
-    showToast('已开始记录睡眠');
-    render();
+    persistAndSync(); showToast('已开始记录睡眠'); render();
   }
   else if (action === 'quick-wake') {
     const open = state.data.sleep.find(s => isOpenSleep(s));
     if (open) { open.end = nowTimeStr(); open._updatedAt = Date.now(); persistAndSync(); showToast('已结束睡眠，Recovery 已更新'); render(); }
   }
-  else if (action === 'toggle-add-activity') { state.showAddActivity = !state.showAddActivity; render(); }
-  else if (action === 'reset-workout') { state.workoutSets = {}; state.workoutStartedAt = null; stopRestTimer(); render(); }
-  else if (action === 'finish-workout') {
-    const plan = WORKOUT_PLAN[state.workoutDay];
-    const mins = state.workoutStartedAt ? Math.max(15, Math.round((Date.now() - state.workoutStartedAt) / 60000)) : 25;
-    const burn = mins * 6;
-    state.data.activity.push({ id: uid('a'), date: state.viewDate, time: nowTimeStr(), type: 'strength', items: plan.title, minutes: mins, distance: 0, kcal: burn, _updatedAt: Date.now() });
-    state.workoutSets = {}; state.workoutStartedAt = null; stopRestTimer();
-    persistAndSync();
-    showToast('已记入 Activity（+' + burn + ' kcal）');
+  else if (action === 'plank-start') {
+    if (state.plankInterval) clearInterval(state.plankInterval);
+    state.plankRunning = true; render();
+    state.plankInterval = setInterval(() => {
+      state.plankSec++;
+      if (state.plankSec === 60) showToast('🔥 60 秒达标！');
+      if (state.plankSec === 120) showToast('🔥 2 分钟达成！');
+      if (state.tab === 'train') render();
+    }, 1000);
+  }
+  else if (action === 'plank-pause') {
+    if (state.plankInterval) { clearInterval(state.plankInterval); state.plankInterval = null; }
+    state.plankRunning = false; render();
+  }
+  else if (action === 'plank-finish') {
+    if (state.plankInterval) { clearInterval(state.plankInterval); state.plankInterval = null; }
+    state.plankRunning = false;
+    if (state.plankSec > 0) { state.plankSets.push(state.plankSec); showToast('已记录 Plank ' + state.plankSec + ' 秒！'); state.plankSec = 0; }
+    else showToast('先点「开始撑」走秒再点完成');
     render();
   }
+  else if (action === 'save-train-session') {
+    const totalP = state.plankSets.reduce((a, b) => a + b, 0);
+    if (!state.pushupCount && !state.squatCount && !totalP) { showToast('先记一组俯卧撑 / Plank / 深蹲再保存'); return; }
+    const parts = [];
+    if (state.pushupCount) parts.push('俯卧撑(' + PUSHUP_MODES[state.pushupMode].label + ') ' + state.pushupCount);
+    if (totalP) parts.push('Plank ' + state.plankSets.length + '组/' + totalP + 's');
+    if (state.squatCount) parts.push('深蹲 ' + state.squatCount);
+    const estBurn = Math.max(20, Math.round(state.pushupCount * 0.45 + state.squatCount * 0.35 + totalP * 0.08));
+    const estMins = Math.max(5, Math.round(estBurn / 6));
+    state.data.activity.push({ id: uid('a'), date: state.viewDate, time: nowTimeStr(), type: 'strength', items: parts.join(' · '), minutes: estMins, distance: 0, kcal: estBurn, _updatedAt: Date.now() });
+    state.pushupCount = 0; state.squatCount = 0; state.plankSets = []; state.plankSec = 0;
+    if (state.timerInterval) { clearInterval(state.timerInterval); state.timerInterval = null; state.timerSec = 0; }
+    persistAndSync(); showToast('已记入 Activity 并同步云端（~' + estBurn + ' kcal）'); render();
+  }
+  else if (action === 'toggle-add-activity') { state.showAddActivity = !state.showAddActivity; render(); }
   else if (action === 'toggle-add-weight') { state.showAddWeight = !state.showAddWeight; render(); }
   else if (action === 'sync-now') { pullFromRepo(false).then(() => pushToRepo(true, false)); }
-  else if (action === 'copy-sync') {
-    const local = getLocalOnlyChanges();
-    const lines = ['【薄肌酱入库同步】'];
-    local.food.forEach(f => lines.push('Food: ' + JSON.stringify(f)));
-    local.sleep.forEach(s => lines.push('Sleep: ' + JSON.stringify(s)));
-    local.activity.forEach(a => lines.push('Activity: ' + JSON.stringify(a)));
-    local.weights.forEach(w => lines.push('Weight: ' + JSON.stringify(w)));
-    copyTextFallback(lines.join('\n'));
-  }
 });
 
 document.addEventListener('input', function (e) {
@@ -2128,68 +1720,37 @@ document.addEventListener('input', function (e) {
 
 document.addEventListener('submit', function (e) {
   e.preventDefault();
-  const form = e.target;
-  const fd = new FormData(form);
+  const form = e.target, fd = new FormData(form);
   if (form.id === 'addMealForm') {
-    state.data.food.push({
-      id: uid('f'), date: String(fd.get('date') || state.viewDate), time: String(fd.get('time') || nowTimeStr()),
-      items: String(fd.get('items') || '').trim(),
-      kcal: num(fd.get('kcal')), protein: num(fd.get('protein')), carbs: num(fd.get('carbs')), fat: num(fd.get('fat')),
-      status: String(fd.get('status') || 'eaten'), _updatedAt: Date.now()
-    });
-    state.showAddMeal = false;
-    persistAndSync();
-    showToast('已保存餐次');
-    render();
+    state.data.food.push({ id: uid('f'), date: String(fd.get('date') || state.viewDate), time: String(fd.get('time') || nowTimeStr()), items: String(fd.get('items') || '').trim(), kcal: num(fd.get('kcal')), protein: num(fd.get('protein')), carbs: num(fd.get('carbs')), fat: num(fd.get('fat')), status: String(fd.get('status') || 'eaten'), _updatedAt: Date.now() });
+    state.showAddMeal = false; persistAndSync(); showToast('已保存餐次'); render();
   } else if (form.id === 'addSleepForm') {
-    state.data.sleep.push({
-      id: uid('s'), date: String(fd.get('date') || todayStr()), start: String(fd.get('start') || nowTimeStr()),
-      end: String(fd.get('end') || '').trim(), note: String(fd.get('note') || '').trim(), _updatedAt: Date.now()
-    });
-    state.showAddSleep = false;
-    persistAndSync();
-    showToast('已保存睡眠记录');
-    render();
+    state.data.sleep.push({ id: uid('s'), date: String(fd.get('date') || todayStr()), start: String(fd.get('start') || nowTimeStr()), end: String(fd.get('end') || '').trim(), note: String(fd.get('note') || '').trim(), _updatedAt: Date.now() });
+    state.showAddSleep = false; persistAndSync(); showToast('已保存睡眠记录'); render();
   } else if (form.id === 'addActivityForm') {
     const type = String(fd.get('type') || 'other');
     const mins = Math.max(1, num(fd.get('minutes')) || 15);
     const rawBurn = String(fd.get('kcal') || '').trim();
     const row = { id: uid('a'), date: String(fd.get('date') || state.viewDate), time: String(fd.get('time') || nowTimeStr()), type, items: String(fd.get('items') || '').trim(), minutes: mins, distance: num(fd.get('distance')), kcal: rawBurn ? num(rawBurn) : null, _updatedAt: Date.now() };
     if (row.kcal == null) row.kcal = estimateBurn(row);
-    state.data.activity.push(row);
-    state.showAddActivity = false;
-    persistAndSync();
-    showToast('已保存活动（~' + row.kcal + ' kcal）');
-    render();
+    state.data.activity.push(row); state.showAddActivity = false; persistAndSync(); showToast('已保存活动'); render();
   } else if (form.id === 'addWeightForm') {
-    const d = String(fd.get('date') || todayStr());
-    const kg = Number(fd.get('kg'));
+    const d = String(fd.get('date') || todayStr()), kg = Number(fd.get('kg'));
     if (kg > 30 && kg < 200) {
       state.data.weights = (state.data.weights || []).filter(w => w.date !== d);
       state.data.weights.push({ id: uid('w'), date: d, kg, _updatedAt: Date.now() });
-      state.showAddWeight = false;
-      persistAndSync();
-      showToast('已记录体重 ' + kg + ' kg');
-      render();
+      state.showAddWeight = false; persistAndSync(); showToast('已记录体重 ' + kg + ' kg'); render();
     }
   } else if (form.id === 'repoForm') {
-    state.repoCfg = {
-      owner: String(fd.get('owner') || '').trim(),
-      repo: String(fd.get('repo') || 'd-sleep-fuel-data').trim(),
-      token: String(fd.get('token') || '').trim()
-    };
+    state.repoCfg = { owner: String(fd.get('owner') || '').trim(), repo: String(fd.get('repo') || 'd-sleep-fuel-data').trim(), token: String(fd.get('token') || '').trim() };
     saveRepoCfg(state.repoCfg);
-    if (state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token) {
-      pullFromRepo(false);
-    } else {
-      showToast('已清除云同步配置');
-      render();
-    }
+    if (isCloudConfigured()) pullFromRepo(false);
+    else { showToast('已清除云同步配置'); render(); }
   }
 });
 
 render();
-if (state.repoCfg.owner && state.repoCfg.repo && state.repoCfg.token) pullFromRepo(true);
+if (isCloudConfigured()) pullFromRepo(true);
 setInterval(render, 60000);
 </script>
 </body>
