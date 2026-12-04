@@ -298,6 +298,7 @@ function mergeRemoteData(localData, remoteData) {
     const map = new Map(localData[kind].map(x => [x.id, x]));
     for (const item of arr) {
       if (!item || !item.id) continue;
+      if (typeof state !== 'undefined' && state.deletedIds && state.deletedIds.has(item.id)) continue;
       if (!map.has(item.id)) {
         localData[kind].push(item);
         map.set(item.id, item);
@@ -632,6 +633,11 @@ const state = {
   remoteSha: '',
   syncState: 'idle',
   lastSyncAt: '',
+  isPushing: false,
+  pushPending: false,
+  deletedIds: new Set(),
+  showAddHabit: false,
+  newHabitType: 'alcohol',
   tab: 'today',
   viewDate: todayStr(),
   fuelMode: 'eaten',
@@ -716,6 +722,12 @@ async function pullFromRepo(silent) {
 
 async function pushToRepo(silent, isRetry) {
   if (!isCloudConfigured()) return;
+  if (state.isPushing && !isRetry) {
+    state.pushPending = true;
+    return;
+  }
+  state.isPushing = true;
+  state.pushPending = false;
   state.syncState = 'syncing';
   renderHeaderOnly();
   try {
@@ -730,7 +742,7 @@ async function pushToRepo(silent, isRetry) {
       fasting: state.data.fasting || null
     };
     const body = {
-      message: 'sync from D Sleep & Fuel v5 (' + todayStr() + ' ' + nowTimeStr() + ')',
+      message: 'sync from D Sleep & Fuel v5.1 (' + todayStr() + ' ' + nowTimeStr() + ')',
       content: utf8ToB64(JSON.stringify(payload, null, 2))
     };
     if (state.remoteSha) body.sha = state.remoteSha;
@@ -744,7 +756,15 @@ async function pushToRepo(silent, isRetry) {
       body: JSON.stringify(body)
     });
     if (res.status === 409 && !isRetry) {
-      await pullFromRepo(true);
+      // Refresh sha ONLY without resurrecting deleted items
+      const metaRes = await fetch(repoApiUrl() + '?t=' + Date.now(), {
+        headers: { 'Authorization': 'Bearer ' + state.repoCfg.token, 'Accept': 'application/vnd.github+json' }
+      });
+      if (metaRes.ok) {
+        const metaJson = await metaRes.json();
+        state.remoteSha = metaJson.sha || '';
+      }
+      state.isPushing = false;
       return pushToRepo(silent, true);
     }
     if (!res.ok) throw new Error('HTTP ' + res.status);
@@ -758,6 +778,12 @@ async function pushToRepo(silent, isRetry) {
     state.syncState = 'err';
     renderHeaderOnly();
     if (!silent) showToast('云端推送失败，已保存在本机');
+  } finally {
+    state.isPushing = false;
+    if (state.pushPending) {
+      state.pushPending = false;
+      pushToRepo(true, false);
+    }
   }
 }
 
@@ -788,7 +814,7 @@ function renderHeaderOnly() {
 
   const badge = document.getElementById('syncQuickBadge');
   if (badge) {
-    badge.innerHTML = '<span class="pill bg-white/5 text-slate-400 border border-white/10">v5</span>';
+    badge.innerHTML = '<span class="pill bg-white/5 text-slate-400 border border-white/10">v5.1</span>';
   }
 }
 
@@ -966,50 +992,80 @@ function renderTodayTab() {
       '</div>' +
     '</section>' +
 
-    // 2. OFF-TRACK RADAR (Auto-detects alcohol/junk from food + 1-tap buttons)
-    '<section class="card space-y-2.5 ' + (isAlert24h ? 'border-red-500/40 bg-gradient-to-br from-red-950/30 via-[#12161e] to-[#12161e]' : '') + '">' +
-      '<div class="flex items-center justify-between gap-2">' +
-        '<div class="flex items-center gap-2">' +
-          '<span class="text-sm font-bold text-white">Off-Track · 破戒雷达</span>' +
-          (isAlert24h
-            ? '<span class="pill bg-red-500/20 text-red-300 border border-red-400/40">⚠️ 24h 内触发</span>'
-            : '<span class="pill bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Clean Streak ✓</span>') +
-        '</div>' +
-        '<span class="text-[11px] text-slate-400 tnum">近7天 <strong class="' + (recentHabits.length ? 'text-amber-300' : 'text-emerald-400') + '">' + recentHabits.length + ' 次</strong></span>' +
-      '</div>' +
+    // 2. SMART OFF-TRACK RADAR (Auto-detects from food; collapses to 1 line when clean; zero accidental taps!)
+    (function () {
+      const manualCount = (state.data.habits || []).length;
+      const addFormHtml = state.showAddHabit
+        ? '<form id="addHabitForm" class="card-tight space-y-2">' +
+            '<div class="grid grid-cols-3 gap-1.5">' +
+              ['alcohol', 'junk', 'latenight'].map(k => '<button type="button" class="btn py-1.5 text-[11px] ' + (state.newHabitType === k ? 'btn-sky' : '') + '" data-pick-habit-type="' + k + '">' + OFFTRACK_META[k].icon + ' ' + OFFTRACK_META[k].label.split(' ')[0] + '</button>').join('') +
+            '</div>' +
+            '<div class="flex items-center gap-2">' +
+              '<input name="note" type="text" class="field flex-1" placeholder="备注（可选，如：凌晨喝了两杯）" />' +
+              '<button type="submit" class="btn btn-primary shrink-0">确认记入</button>' +
+            '</div>' +
+          '</form>'
+        : '';
 
-      '<div class="grid grid-cols-3 gap-1.5">' +
-        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'alcohol' ? 'btn-danger' : '') + '" data-log-habit="alcohol">🥃 喝酒</button>' +
-        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'junk' ? 'btn-amber' : '') + '" data-log-habit="junk">🍟 炸物/零食</button>' +
-        '<button type="button" class="btn py-1.5 text-[11px] ' + (activeType === 'latenight' ? 'btn-sky' : '') + '" data-log-habit="latenight">🌙 深夜重餐</button>' +
-      '</div>' +
+      if (!recentHabits.length && !state.showAddHabit) {
+        return (
+          '<section class="card py-3 flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2 min-w-0">' +
+              '<span class="pill bg-emerald-500/15 text-emerald-300 border border-emerald-400/30">Clean ✓</span>' +
+              '<span class="text-xs text-slate-300 truncate">Off-Track · 近 7 天零破戒（自动监测中）</span>' +
+            '</div>' +
+            '<button type="button" class="btn btn-ghost text-[11px] shrink-0" data-action="toggle-add-habit">+ 补记</button>' +
+          '</section>'
+        );
+      }
 
-      (recentHabits.length
-        ? '<div class="space-y-1.5">' +
-            recentHabits.slice(0, 3).map(h => {
-              const m = OFFTRACK_META[h.type] || OFFTRACK_META.junk;
-              return (
-                '<div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-black/25 border border-white/[0.06] gap-2">' +
-                  '<button type="button" class="flex-1 text-left flex items-center gap-2 min-w-0 bg-transparent border-0 p-0 cursor-pointer" data-inspect-habit="' + esc(h.type) + '">' +
-                    '<span>' + m.icon + '</span>' +
-                    '<div class="min-w-0"><div class="text-xs font-semibold text-white truncate">' + esc(h.note) + '</div><div class="text-[10px] text-slate-400 tnum">' + esc(h.date.slice(5) + ' ' + h.time) + '</div></div>' +
-                  '</button>' +
-                  '<div class="flex items-center gap-1 shrink-0">' +
-                    '<span class="pill border ' + m.badgeCls + '">' + esc(m.label) + '</span>' +
-                    (h.manual ? '<button type="button" class="btn btn-ghost text-[10px] px-1" data-del-col="habits" data-del-id="' + esc(h.id) + '">×</button>' : '') +
-                  '</div>' +
-                '</div>'
-              );
-            }).join('') +
-          '</div>'
-        : '<div class="text-xs text-emerald-300/80 bg-emerald-500/10 rounded-xl px-3 py-2">近 7 天零破戒，保持得非常稳。</div>') +
+      return (
+        '<section class="card space-y-2.5 ' + (isAlert24h ? 'border-red-500/40 bg-gradient-to-br from-red-950/30 via-[#12161e] to-[#12161e]' : '') + '">' +
+          '<div class="flex items-center justify-between gap-2">' +
+            '<div class="flex items-center gap-2">' +
+              '<span class="text-sm font-bold text-white">Off-Track · 破戒雷达</span>' +
+              (isAlert24h
+                ? '<span class="pill bg-red-500/20 text-red-300 border border-red-400/40">⚠️ 24h 内触发</span>'
+                : '<span class="pill bg-amber-500/15 text-amber-300 border border-amber-400/30">近7天 ' + recentHabits.length + ' 次</span>') +
+            '</div>' +
+            '<div class="flex items-center gap-1">' +
+              (manualCount > 0 ? '<button type="button" class="btn btn-danger py-1 px-2 text-[10px]" data-action="clear-manual-habits">清空手动(' + manualCount + ')</button>' : '') +
+              '<button type="button" class="btn py-1 px-2 text-[11px]" data-action="toggle-add-habit">' + (state.showAddHabit ? '收起' : '+ 补记') + '</button>' +
+            '</div>' +
+          '</div>' +
 
-      '<div class="card-tight border-amber-400/25 bg-amber-500/[0.05] text-[11px] leading-relaxed space-y-1">' +
-        '<div class="font-bold text-amber-300">' + activeMeta.icon + ' 为什么要注意「' + activeMeta.label + '」？</div>' +
-        '<div class="text-slate-300">' + activeMeta.why + '</div>' +
-        '<div class="text-sky-300"><strong>今日补救：</strong>' + activeMeta.reset + '</div>' +
-      '</div>' +
-    '</section>' +
+          addFormHtml +
+
+          (recentHabits.length
+            ? '<div class="space-y-1.5">' +
+                recentHabits.slice(0, 4).map(h => {
+                  const m = OFFTRACK_META[h.type] || OFFTRACK_META.junk;
+                  return (
+                    '<div class="flex items-center justify-between px-2.5 py-2 rounded-xl bg-black/25 border border-white/[0.06] gap-2">' +
+                      '<button type="button" class="flex-1 text-left flex items-center gap-2 min-w-0 bg-transparent border-0 p-0 cursor-pointer" data-inspect-habit="' + esc(h.type) + '">' +
+                        '<span>' + m.icon + '</span>' +
+                        '<div class="min-w-0"><div class="text-xs font-semibold text-white truncate">' + esc(h.note) + '</div><div class="text-[10px] text-slate-400 tnum">' + esc(h.date.slice(5) + ' ' + h.time) + '</div></div>' +
+                      '</button>' +
+                      '<div class="flex items-center gap-1 shrink-0">' +
+                        '<span class="pill border ' + m.badgeCls + '">' + esc(m.label) + '</span>' +
+                        (h.manual ? '<button type="button" class="btn btn-ghost text-xs px-1.5 text-red-300" data-del-col="habits" data-del-id="' + esc(h.id) + '" title="删除">×</button>' : '') +
+                      '</div>' +
+                    '</div>'
+                  );
+                }).join('') +
+              '</div>'
+            : '') +
+
+          (recentHabits.length
+            ? '<div class="card-tight border-amber-400/25 bg-amber-500/[0.05] text-[11px] leading-relaxed space-y-1">' +
+                '<div class="font-bold text-amber-300">' + activeMeta.icon + ' 为什么要注意「' + activeMeta.label + '」？</div>' +
+                '<div class="text-slate-300">' + activeMeta.why + '</div>' +
+                '<div class="text-sky-300"><strong>今日补救：</strong>' + activeMeta.reset + '</div>' +
+              '</div>'
+            : '') +
+        '</section>'
+      );
+    })() +
 
     // 3. INTERACTIVE FASTING (Start Eating / Finish Meal buttons)
     '<section class="card space-y-2.5">' +
@@ -1588,28 +1644,21 @@ document.addEventListener('click', function (e) {
     return;
   }
 
-  const logHabit = t.getAttribute('data-log-habit');
-  if (logHabit) {
-    state.selectedOfftrackType = logHabit;
-    const meta = OFFTRACK_META[logHabit] || OFFTRACK_META.junk;
-    state.data.habits = Array.isArray(state.data.habits) ? state.data.habits : [];
-    state.data.habits.push({ id: uid('h'), date: todayStr(), time: nowTimeStr(), type: logHabit, note: '手动标记 · ' + meta.label, _updatedAt: Date.now() });
-    persistAndSync();
-    showToast('已记入破戒雷达：' + meta.label);
-    render();
-    return;
-  }
+  const pickH = t.getAttribute('data-pick-habit-type');
+  if (pickH) { state.newHabitType = pickH; render(); return; }
   const inspectHabit = t.getAttribute('data-inspect-habit');
   if (inspectHabit) { state.selectedOfftrackType = inspectHabit; render(); return; }
 
   const delCol = t.getAttribute('data-del-col'), delId = t.getAttribute('data-del-id');
   if (delCol && delId) {
     if (delCol === 'habits') {
+      state.deletedIds.add(delId);
       state.data.habits = (state.data.habits || []).filter(x => x.id !== delId);
-      persistAndSync(); showToast('已移除'); render(); return;
+      persistAndSync(); showToast('已删除并同步'); render(); return;
     }
     const key = delCol + ':' + delId;
     if (state.confirmDelete === key) {
+      state.deletedIds.add(delId);
       state.data[delCol] = (state.data[delCol] || []).filter(x => x.id !== delId);
       state.confirmDelete = null;
       persistAndSync(); showToast('已删除并同步'); render();
@@ -1643,6 +1692,15 @@ document.addEventListener('click', function (e) {
   const action = t.getAttribute('data-action');
   if (!action) return;
   if (action === 'toggle-rec-info') { state.showRecoveryInfo = !state.showRecoveryInfo; render(); }
+  else if (action === 'toggle-add-habit') { state.showAddHabit = !state.showAddHabit; render(); }
+  else if (action === 'clear-manual-habits') {
+    (state.data.habits || []).forEach(h => { if (h && h.id) state.deletedIds.add(h.id); });
+    state.data.habits = [];
+    state.showAddHabit = false;
+    persistAndSync();
+    showToast('已清空所有手动标记并同步云端');
+    render();
+  }
   else if (action === 'toggle-fast-guide') { state.showFastGuide = !state.showFastGuide; render(); }
   else if (action === 'start-eating') {
     state.data.fasting = { mode: 'eating', eatWindowStartMs: Date.now(), lastMealEndMs: (state.data.fasting && state.data.fasting.lastMealEndMs) || null, _updatedAt: Date.now() };
@@ -1741,6 +1799,17 @@ document.addEventListener('submit', function (e) {
       state.data.weights.push({ id: uid('w'), date: d, kg, _updatedAt: Date.now() });
       state.showAddWeight = false; persistAndSync(); showToast('已记录体重 ' + kg + ' kg'); render();
     }
+  } else if (form.id === 'addHabitForm') {
+    const type = state.newHabitType || 'alcohol';
+    const meta = OFFTRACK_META[type] || OFFTRACK_META.junk;
+    const note = String(fd.get('note') || '').trim() || ('手动补记 · ' + meta.label);
+    state.data.habits = Array.isArray(state.data.habits) ? state.data.habits : [];
+    state.data.habits.push({ id: uid('h'), date: todayStr(), time: nowTimeStr(), type, note, _updatedAt: Date.now() });
+    state.selectedOfftrackType = type;
+    state.showAddHabit = false;
+    persistAndSync();
+    showToast('已记入破戒雷达：' + meta.label);
+    render();
   } else if (form.id === 'repoForm') {
     state.repoCfg = { owner: String(fd.get('owner') || '').trim(), repo: String(fd.get('repo') || 'd-sleep-fuel-data').trim(), token: String(fd.get('token') || '').trim() };
     saveRepoCfg(state.repoCfg);
