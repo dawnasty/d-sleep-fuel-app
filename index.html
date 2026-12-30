@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data: blob:;" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; worker-src 'self'; style-src 'unsafe-inline'; connect-src https://api.github.com; img-src 'self' data: blob:;" />
   <meta name="theme-color" content="#090b0f" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -240,7 +240,7 @@
     <main id="appRoot" class="stack"></main>
 
     <footer class="footer-note">
-      v6 P0-R2 · 本机离线优先 · 参考估算 · 非医疗建议
+      v6 P0-R2.1 · 本机离线优先 · 参考估算 · 非医疗建议
     </footer>
   </div>
 
@@ -1436,7 +1436,8 @@ const state = {
   restInterval: null,
   // UI folds & SW status
   editMealId: null,
-  swReady: false
+  swReady: false,
+  swError: ''
 };
 
 /* ==================== ACTIONS: MEALS, SLEEP, ALCOHOL, TRAIN ==================== */
@@ -2325,7 +2326,7 @@ function renderBodyTab() {
         <span class="pill ${b.cls}">${esc(b.label)}</span>
       </div>
       <div class="xs muted">待同步操作队列：${state.queue.length} 条 · ${esc(b.detail)}</div>
-      <div class="xs muted">离线冷启动缓存：${state.swReady ? '已就绪（sw.js 控制中）' : '首次离线准备未完成（需在线打开页面并启用 sw.js）'}</div>
+      <div class="xs muted">离线冷启动缓存：${state.swReady ? '已就绪（sw.js 控制中）' : (state.swError ? '注册失败：' + esc(state.swError) : '首次离线准备未完成（需在线打开页面并启用 sw.js）')}</div>
       <div class="row-between card-tight">
         <div>
           <div class="sm bold">P0-B 云端写入开关</div>
@@ -2746,12 +2747,17 @@ function boot() {
   // Register same-origin shell-only service worker (for iPhone cold-start offline)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
     navigator.serviceWorker.register('./sw.js', { scope: './' }).then(() => {
+      state.swError = '';
       state.swReady = Boolean(navigator.serviceWorker.controller);
       navigator.serviceWorker.ready.then(() => {
         state.swReady = Boolean(navigator.serviceWorker.controller);
-        renderHeaderOnly();
+        renderIfSafe();
       });
-    }).catch(() => {});
+    }).catch((err) => {
+      state.swReady = false;
+      state.swError = (err && err.message) ? String(err.message).slice(0, 80) : '注册失败';
+      renderIfSafe();
+    });
   }
   // 60s refresh updates ONLY clock & timer nodes — never wipes drafts!
   setInterval(updateClockNodes, 60000);
